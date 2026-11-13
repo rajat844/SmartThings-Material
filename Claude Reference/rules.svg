@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="Rules engine placement: a rule runs on the hub in Drone if every participant is local, otherwise in the cloud in Swarm; both embed the same Hive evaluator." xmlns="http://www.w3.org/2000/svg"><style>
+text{fill:#16202a;font-family:'Source Sans 3','Segoe UI',system-ui,sans-serif}
+.zone{fill:#edf0f9}.zone.b{fill:#e8f3f1}.zone.c{fill:#efeef8}.zone.d{fill:#f4f1e8}
+.zl{fill:#5b6a79;font-size:11px;font-weight:600;letter-spacing:.1em}
+.box{fill:#ffffff;stroke:#3a4856;stroke-width:1.2}
+.box.r{stroke-dasharray:7 4}.box.i{stroke:#9c5600;stroke-dasharray:2 3;stroke-width:1.5}
+.box.hl{stroke:#3843c4;stroke-width:2.2}.box.chip{fill:#e6e8fa;stroke:none}
+.box.inner{fill:#eceff4;stroke:#b4bfcb;stroke-width:1}
+.t{font-size:13px;font-weight:700}.s{fill:#5b6a79;font-size:11px}
+.chipt{fill:#3843c4;font-size:11.5px;font-weight:600}
+.edge{stroke:#3a4856;stroke-width:1.3;fill:none}
+.edge.resp{stroke:#5b6a79;stroke-dasharray:5 4}.edge.soft{stroke:#5b6a79;stroke-dasharray:3 3}
+.ah{fill:#3a4856}.ahm{fill:#5b6a79}
+.el{fill:#5b6a79;font-size:11px;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+.ml{font-size:12px;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+.num{fill:#3843c4;font-weight:700}
+.life{stroke:#b4bfcb;stroke-dasharray:3 4;stroke-width:1}
+.phase{fill:#eceefb}.pl{fill:#3843c4;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.notebox{fill:#faf3e4;stroke:none}.notet{font-size:11.5px;font-style:italic;fill:#3a4856}
+.lg{fill:none;stroke:#3a4856;stroke-width:1.2}.lg.r{stroke-dasharray:7 4}
+.lg.i{stroke:#9c5600;stroke-dasharray:2 3;stroke-width:1.5}
+</style><rect width="1000" height="300" fill="#ffffff"/><defs><marker id="ah-rules" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-rules" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><rect class="box " x="20" y="123" width="180" height="64" rx="6"/><text class="t" x="110.0" y="152.0" text-anchor="middle">Rules API</text><text class="s" x="110.0" y="168.0" text-anchor="middle">POST /v1/rules</text><rect class="box " x="250" y="123" width="190" height="64" rx="6"/><text class="t" x="345.0" y="152.0" text-anchor="middle">Placement check</text><text class="s" x="345.0" y="168.0" text-anchor="middle">every device and service local?</text><rect class="box " x="510" y="24" width="220" height="100" rx="6"/><text class="t" x="620.0" y="78.5" text-anchor="middle"></text><text class="t" x="620" y="46" text-anchor="middle">Swarm · cloud</text><rect class="box chip" x="530" y="58" width="180" height="26" rx="4"/><text class="chipt" x="620.0" y="75.0" text-anchor="middle">Hive rule evaluator</text><text class="s" x="620" y="108" text-anchor="middle">consumes the event pipeline</text><rect class="box " x="510" y="186" width="220" height="100" rx="6"/><text class="t" x="620.0" y="240.5" text-anchor="middle"></text><text class="t" x="620" y="208" text-anchor="middle">Drone · hub firmware</text><rect class="box chip" x="530" y="220" width="180" height="26" rx="4"/><text class="chipt" x="620.0" y="237.0" text-anchor="middle">Hive rule evaluator</text><text class="s" x="620" y="270" text-anchor="middle">events straight from HubCore</text><rect class="box " x="790" y="42" width="190" height="64" rx="6"/><text class="t" x="885.0" y="71.0" text-anchor="middle">Device API</text><text class="s" x="885.0" y="87.0" text-anchor="middle">GET state · POST commands</text><rect class="box " x="790" y="204" width="190" height="64" rx="6"/><text class="t" x="885.0" y="233.0" text-anchor="middle">HubCore</text><text class="s" x="885.0" y="249.0" text-anchor="middle">sendDeviceCommand() → radios</text><path class="edge " d="M200,155 H248" marker-end="url(#ah-rules)"/><path class="edge " d="M440,155 H470 V74 H508" marker-end="url(#ah-rules)"/><text class="el" x="478" y="112" text-anchor="start">no</text><path class="edge " d="M440,155 H470 V236 H508" marker-end="url(#ah-rules)"/><text class="el" x="478" y="206" text-anchor="start">yes</text><path class="edge " d="M730,74 H788" marker-end="url(#ah-rules)"/><text class="el" x="759" y="67" text-anchor="middle">HTTP</text><path class="edge " d="M730,236 H788" marker-end="url(#ah-rules)"/><text class="el" x="759" y="229" text-anchor="middle">Rust API</text></svg>

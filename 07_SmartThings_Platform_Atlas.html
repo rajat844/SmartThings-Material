@@ -1,0 +1,1069 @@
+<title>SmartThings Platform Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: technical field guide. Sticky section index on the left, one reading column, wide figures that scroll on phones. */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --surface-2: #eceff4;
+  --ink: #16202a;
+  --ink-soft: #3a4856;
+  --muted: #5b6a79;
+  --line: #d6dce4;
+  --line-strong: #b4bfcb;
+  --accent: #3843c4;
+  --accent-soft: #e6e8fa;
+  --doc: #16764a;  --doc-bg: #e1f2e8;
+  --rep: #0a688b;  --rep-bg: #dff0f6;
+  --inf: #9c5600;  --inf-bg: #faeedb;
+  --zone-a: #edf0f9; --zone-b: #e8f3f1; --zone-c: #efeef8; --zone-d: #f4f1e8;
+  --tint: #eceefb;
+  --note: #faf3e4;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1218; --surface: #131b24; --surface-2: #18222d; --ink: #e3e9ef; --ink-soft: #b3bfcb; --muted: #8d9cac;
+    --line: #243040; --line-strong: #384656; --accent: #9ba3ff; --accent-soft: #222850;
+    --doc: #5cc995; --doc-bg: #11301f; --rep: #57bfe0; --rep-bg: #0e2833; --inf: #efac4c; --inf-bg: #31230b;
+    --zone-a: #161e2f; --zone-b: #12222a; --zone-c: #1a1930; --zone-d: #211e17; --tint: #1b2140; --note: #292213;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1218; --surface: #131b24; --surface-2: #18222d; --ink: #e3e9ef; --ink-soft: #b3bfcb; --muted: #8d9cac;
+  --line: #243040; --line-strong: #384656; --accent: #9ba3ff; --accent-soft: #222850;
+  --doc: #5cc995; --doc-bg: #11301f; --rep: #57bfe0; --rep-bg: #0e2833; --inf: #efac4c; --inf-bg: #31230b;
+  --zone-a: #161e2f; --zone-b: #12222a; --zone-c: #1a1930; --zone-d: #211e17; --tint: #1b2140; --note: #292213;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16.5px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--surface-2); padding: 0.08em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+
+.shell { max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 980px) { .shell { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* Section index */
+.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; padding-block: 28px 24px; }
+.index h2 { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: idx; }
+.index li a { display: grid; grid-template-columns: 26px 1fr; gap: 4px; padding: 5px 8px; border-radius: 6px; color: var(--ink-soft); text-decoration: none; font-size: 14.5px; line-height: 1.3; }
+.index li a:hover { background: var(--surface); color: var(--ink); }
+.index li a span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+@media (max-width: 980px) { .index { display: none; } }
+.mobile-index { display: none; margin: 8px 0 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.mobile-index summary { cursor: pointer; font-weight: 600; }
+.mobile-index ol { margin: 8px 0 4px; padding-left: 22px; }
+.mobile-index li { padding: 2px 0; }
+@media (max-width: 980px) { .mobile-index { display: block; } }
+
+main { min-width: 0; padding-top: 28px; }
+.prose { max-width: 72ch; }
+
+/* Hero */
+.hero { padding-block: 28px 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }ṣ
+.eyebrow { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-size: 14px; color: var(--accent); margin: 0 0 6px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 7vw, 76px); line-height: 0.95; letter-spacing: -0.01em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 19px; line-height: 1.55; color: var(--ink-soft); max-width: 66ch; margin: 0 0 14px; }
+.meta { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 6px 0 24px; }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.stat b { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+
+/* Evidence key */
+.key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+@media (max-width: 760px) { .key { grid-template-columns: minmax(0, 1fr); } }
+.key div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 14.5px; line-height: 1.45; display: grid; gap: 6px; align-content: start; }
+.ev { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
+.ev.d { color: var(--doc); background: var(--doc-bg); }
+.ev.r { color: var(--rep); background: var(--rep-bg); }
+.ev.i { color: var(--inf); background: var(--inf-bg); }
+
+/* Sections */
+section { padding-top: 36px; scroll-margin-top: 16px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4vw, 40px); line-height: 1.05; margin: 0 0 14px; text-wrap: balance; display: flex; gap: 14px; align-items: baseline; }
+h2 .n { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--accent); letter-spacing: 0; }
+h3 { font-size: 20px; line-height: 1.3; margin: 30px 0 8px; text-wrap: balance; }
+h4 { font-size: 16.5px; margin: 20px 0 6px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 4px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0 0; }
+
+.callout { background: var(--note); border-radius: 8px; padding: 12px 16px; margin: 14px 0 18px; font-size: 15.5px; max-width: 80ch; }
+.callout strong:first-child { display: block; margin-bottom: 2px; }
+
+/* Tables */
+.tbl { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+td.wrap code { white-space: normal; }
+.tbl.glossary td:first-child { font-weight: 600; white-space: nowrap; }
+.tbl.svc td:first-child { font-weight: 600; min-width: 170px; }
+
+/* Code */
+pre.code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; margin: 10px 0 18px; }
+.code-label { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 -4px; }
+
+/* Figures */
+figure.dia { margin: 18px 0 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 10px; }
+figure.dia .scroll { overflow-x: auto; }
+figure.dia svg { display: block; width: 100%; height: auto; min-width: 720px; color: var(--ink); font-family: var(--font-body); }
+figure.dia figcaption { font-size: 14px; color: var(--muted); line-height: 1.45; padding: 10px 2px 2px; border-top: 1px solid var(--line); margin-top: 10px; }
+figure.dia figcaption b { color: var(--ink); }
+.dia text { fill: var(--ink); }
+.dia .zone { fill: var(--zone-a); }
+.dia .zone.b { fill: var(--zone-b); }
+.dia .zone.c { fill: var(--zone-c); }
+.dia .zone.d { fill: var(--zone-d); }
+.dia .zl { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; }
+.dia .box { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 1.2; }
+.dia .box.r { stroke-dasharray: 7 4; }
+.dia .box.i { stroke: var(--inf); stroke-dasharray: 2 3; stroke-width: 1.5; }
+.dia .box.hl { stroke: var(--accent); stroke-width: 2.2; }
+.dia .box.chip { fill: var(--accent-soft); stroke: none; }
+.dia .box.inner { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1; }
+.dia .t { font-size: 13px; font-weight: 700; }
+.dia .s { fill: var(--muted); font-size: 11px; }
+.dia .chipt { fill: var(--accent); font-size: 11.5px; font-weight: 600; }
+.dia .edge { stroke: var(--ink-soft); stroke-width: 1.3; fill: none; }
+.dia .edge.resp { stroke: var(--muted); stroke-dasharray: 5 4; }
+.dia .edge.soft { stroke: var(--muted); stroke-dasharray: 3 3; }
+.dia .ah { fill: var(--ink-soft); }
+.dia .ahm { fill: var(--muted); }
+.dia .el { fill: var(--muted); font-size: 11px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.dia .ml { font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.dia .num { fill: var(--accent); font-weight: 700; }
+.dia .life { stroke: var(--line-strong); stroke-dasharray: 3 4; stroke-width: 1; }
+.dia .phase { fill: var(--tint); }
+.dia .pl { fill: var(--accent); font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; }
+.dia .notebox { fill: var(--note); stroke: none; }
+.dia .notet { font-size: 11.5px; font-style: italic; fill: var(--ink-soft); }
+.dia .lg { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; }
+.dia .lg.r { stroke-dasharray: 7 4; }
+.dia .lg.i { stroke: var(--inf); stroke-dasharray: 2 3; stroke-width: 1.5; }
+
+/* Timeline */
+.timeline { list-style: none; padding: 0; margin: 8px 0 18px; border-left: 2px solid var(--line-strong); }
+.timeline li { position: relative; padding: 0 0 14px 22px; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.timeline b { font-family: var(--font-mono); font-size: 13.5px; color: var(--accent); display: block; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.two > div { min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.panel h4 { margin-top: 2px; }
+.panel ul { margin-bottom: 4px; }
+
+.sources ol { columns: 2; column-gap: 32px; font-size: 14px; padding-left: 20px; }
+@media (max-width: 760px) { .sources ol { columns: 1; } }
+.sources li { break-inside: avoid; overflow-wrap: anywhere; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+
+<div class="shell">
+<nav class="index" aria-label="Sections">
+  <h2>Sections</h2>
+  <ol>
+    <li><a href="#overview"><span>01</span>What SmartThings is</a></li>
+    <li><a href="#history"><span>02</span>History</a></li>
+    <li><a href="#hld"><span>03</span>System architecture</a></li>
+    <li><a href="#paths"><span>04</span>How devices connect</a></li>
+    <li><a href="#model"><span>05</span>Data model</a></li>
+    <li><a href="#services"><span>06</span>Microservice catalog</a></li>
+    <li><a href="#ocf"><span>07</span>OCF in depth</a></li>
+    <li><a href="#flows"><span>08</span>End-to-end flows</a></li>
+    <li><a href="#lld"><span>09</span>Low-level design</a></li>
+    <li><a href="#infra"><span>10</span>Infrastructure and stack</a></li>
+    <li><a href="#glossary"><span>11</span>Glossary</a></li>
+    <li><a href="#gaps"><span>12</span>Gaps and sources</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">Engineering field guide · OCF · SmartThings Cloud</p>
+  <h1>SmartThings Platform Atlas</h1>
+  <p class="lede">How Samsung SmartThings works end to end: the app, the cloud, the hub, the four ways devices connect, and the Open Connectivity Foundation (OCF) protocol that Samsung appliances and TVs speak. Written for an engineer who has to understand the whole system before touching any one part of it.</p>
+  <p class="meta">Compiled 30 October 2026 from public sources only: OCF specifications 2.2.8, developer.smartthings.com, Samsung's open-source SDKs and drivers, Samsung engineering blogs, conference talks and job postings. Nothing here comes from internal Samsung documents.</p>
+
+  <details class="mobile-index">
+    <summary>Sections</summary>
+    <ol>
+      <li><a href="#overview">What SmartThings is</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#hld">System architecture</a></li>
+      <li><a href="#paths">How devices connect</a></li>
+      <li><a href="#model">Data model</a></li>
+      <li><a href="#services">Microservice catalog</a></li>
+      <li><a href="#ocf">OCF in depth</a></li>
+      <li><a href="#flows">End-to-end flows</a></li>
+      <li><a href="#lld">Low-level design</a></li>
+      <li><a href="#infra">Infrastructure and stack</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+      <li><a href="#gaps">Gaps and sources</a></li>
+    </ol>
+  </details>
+
+  <div class="stats">
+    <div class="stat"><b>430M+</b><span>registered SmartThings users, Dec 2025 <span class="ev r">Reported</span></span></div>
+    <div class="stat"><b>~250M/hr</b><span>device, event and user requests in Device Core <span class="ev r">Reported</span></span></div>
+    <div class="stat"><b>100s of M</b><span>rule executions per day on a small Swarm cluster <span class="ev d">Documented</span></span></div>
+    <div class="stat"><b>100+</b><span>microservices by 2019, up from one monolith <span class="ev d">Documented</span></span></div>
+  </div>
+
+  <div class="key">
+    <div><span><span class="ev d">Documented</span></span>Stated by Samsung, SmartThings or OCF: official docs, specs, Samsung-published source code, engineering blogs, staff announcements. Solid boxes in diagrams.</div>
+    <div><span><span class="ev r">Reported</span></span>From secondary sources: job postings, conference abstracts, podcasts, DNS data, community reverse engineering. Dashed boxes in diagrams.</div>
+    <div><span><span class="ev i">Inferred</span></span>Reconstructed from industry patterns or from how the public pieces fit together. Treat as a hypothesis. Dotted amber boxes in diagrams.</div>
+  </div>
+  <p class="callout"><strong>Read this first</strong>Samsung has never published an end-to-end internal architecture of SmartThings Cloud. The only internal component names disclosed publicly are Hive, Swarm and Drone (the rules engine), HubCore (hub software), Great Gate (the MQTT gateway) and Device Identity. Every other service name in this guide is descriptive, taken from team names in job postings or from the public API, and is labelled accordingly.</p>
+</header>
+
+<!-- 01 -->
+<section id="overview">
+  <h2><span class="n">01</span>What SmartThings is</h2>
+  <div class="prose">
+    <p>SmartThings is Samsung's smart-home platform. It has five parts that an engineer has to keep in mind at once:</p>
+    <ul>
+      <li><b>The SmartThings app</b> on Android, iOS and Samsung TVs. It renders every device from metadata, so a new device type rarely needs app code.</li>
+      <li><b>SmartThings Cloud</b>, a set of JVM, Rust and Go microservices on AWS. It holds the device registry, receives every state change, runs cloud automations and serves the public REST API at <code>api.smartthings.com/v1</code>.</li>
+      <li><b>Hubs</b>: the SmartThings and Aeotec hubs, the SmartThings Station, and hub functions built into TVs, Family Hub fridges and soundbars. Hubs run Zigbee, Z-Wave, Matter and Thread radios, Lua drivers and a local rules engine.</li>
+      <li><b>Devices</b>, which reach the cloud by one of four routes: through a hub, directly over MQTT, directly over OCF, or through a partner's cloud.</li>
+      <li><b>Developer surfaces</b>: Edge drivers, the SmartThings Schema for cloud-to-cloud integrations, the SmartThings Device SDK (STDK), API Access Apps (formerly SmartApps) and the REST API.</li>
+    </ul>
+    <h3>The one-minute mental model</h3>
+    <p>Everything is a <b>device</b> inside a <b>location</b>. A device is made of <b>components</b>, and each component carries <b>capabilities</b> such as <code>switch</code> or <code>temperatureMeasurement</code>. A capability has <b>attributes</b> (state) and <b>commands</b> (actions). The rest of the platform follows from that:</p>
+    <ul>
+      <li><b>Commands go down.</b> The app or an automation sends <code>switch.on()</code>. The cloud queues it, routes it by the device's integration type, and a driver, gateway or partner cloud turns it into Zigbee frames, an MQTT message, an OCF resource update or a partner API call.</li>
+      <li><b>Events come up.</b> The device reports <code>switch = on</code>. The cloud validates it against the capability schema, updates the last known state, records history and fans it out to the app, automations and subscribers.</li>
+      <li><b>Automations run as close to the device as possible.</b> If every device in a rule is hub-connected, the rule runs on the hub. Otherwise it runs in the cloud. Both places use the same Rust engine.</li>
+    </ul>
+    <p>OCF is one of the device-facing protocols, not the whole platform. Samsung appliances and TVs are OCF devices, and the OCF data model left visible fingerprints in the SmartThings API (<code>ocfDeviceType</code>, <code>mnmn</code>, <code>vid</code>). Third-party Wi-Fi devices built on the STDK use MQTT instead. Hub devices use Zigbee, Z-Wave or Matter.</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="history">
+  <h2><span class="n">02</span>History</h2>
+  <p class="prose">The platform's shape today is a result of three mergers and two rewrites. Knowing the order explains why the API carries both OCF and SmartThings vocabulary.</p>
+  <ol class="timeline prose">
+    <li><b>Pre-2014</b>Physical Graph Corp. builds SmartThings and patents "device-type handlers" that normalize device messages into events for apps. <span class="ev d">Documented</span></li>
+    <li><b>Jul 2014</b>Samsung, Intel, Dell, Broadcom, Atmel and Wind River found the Open Interconnect Consortium (OIC), which becomes OCF. Its reference implementation, IoTivity, is hosted at the Linux Foundation. <span class="ev d">Documented</span></li>
+    <li><b>Aug 2014</b>Samsung acquires SmartThings (reported price about $200M). The platform is a Groovy/Grails monolith with per-region shards such as <code>graph-na04-useast2</code>. <span class="ev d">Documented</span> <span class="ev r">Reported</span></li>
+    <li><b>2015–2017</b>The monolith is decomposed into microservices. Data moves from MySQL to Cassandra and Aurora with zero downtime. <span class="ev r">Reported</span></li>
+    <li><b>Sep 2017</b>Samsung is first to certify TVs, Family Hub fridges and air conditioners under OCF. <span class="ev d">Documented</span></li>
+    <li><b>Oct 2017</b>SmartThings, Samsung Connect and ARTIK merge into one "SmartThings Cloud" with one API across all products. <span class="ev d">Documented</span></li>
+    <li><b>2019</b>The architect describes the journey from one monolith and three services to more than 100 microservices, worldwide. New services standardize on Micronaut. ARTIK Cloud shuts down in May. <span class="ev d">Documented</span> <span class="ev r">Reported</span></li>
+    <li><b>Oct 2020</b>The Classic app is retired. Event history is limited to events that match the new capability schema. Hub device monitoring moves onto the hub. <span class="ev d">Documented</span></li>
+    <li><b>2021</b>SmartThings Edge launches: Lua drivers run on the hub instead of Groovy handlers in a cloud sandbox. The Rust rules engine (Hive) is published. <span class="ev d">Documented</span></li>
+    <li><b>Dec 2022 – Q1 2023</b>Groovy execution ends and the Graph IDE is retired. Remaining custom devices fall back to a generic driver. <span class="ev d">Documented</span></li>
+    <li><b>Jun 2024</b>OCF announces an OCF–Matter bridge so each ecosystem can onboard the other's devices. <span class="ev d">Documented</span></li>
+    <li><b>Oct 2025</b>Thread 1.4 network unification ships on Aeotec hubs (firmware 0.58). <span class="ev d">Documented</span></li>
+    <li><b>Jun 2026</b>SmartApps are renamed API Access Apps under "Service Integrations"; SSE and API Access Apps move to paid developer plans. <span class="ev d">Documented</span></li>
+  </ol>
+</section>
+
+<!-- 03 -->
+<section id="hld">
+  <h2><span class="n">03</span>System architecture</h2>
+  <p class="prose">The high-level design in one picture. Read it left to right: who connects, where they enter, what the core does, and where data lands.</p>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1200 812" role="img" aria-label="SmartThings high-level architecture: clients and devices enter through protocol-specific gateways, converge on Device Core and the event pipeline, which feeds rules, apps, history and notifications, backed by Cassandra, DynamoDB, Aurora and Redis on AWS." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-hld" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-hld" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><rect class="lg " x="16" y="16" width="26" height="15" rx="3"/><text class="s" x="50" y="28">Documented</text><rect class="lg r" x="166" y="16" width="26" height="15" rx="3"/><text class="s" x="200" y="28">Reported</text><rect class="lg i" x="316" y="16" width="26" height="15" rx="3"/><text class="s" x="350" y="28">Inferred</text><rect class="zone " x="16" y="50" width="214" height="752" rx="10"/><text class="zl" x="28" y="70">CLIENTS &amp; DEVICES</text><rect class="zone b" x="246" y="50" width="224" height="752" rx="10"/><text class="zl" x="258" y="70">INGRESS</text><rect class="zone c" x="486" y="50" width="460" height="752" rx="10"/><text class="zl" x="498" y="70">SMARTTHINGS CLOUD CORE · AWS</text><rect class="zone d" x="962" y="50" width="222" height="752" rx="10"/><text class="zl" x="974" y="70">DATA &amp; OPERATIONS</text><rect class="box " x="30" y="84" width="186" height="56" rx="6"/><text class="t" x="123.0" y="109.0" text-anchor="middle">SmartThings app</text><text class="s" x="123.0" y="125.0" text-anchor="middle">Android · iOS · Tizen TV</text><rect class="box " x="30" y="174" width="186" height="56" rx="6"/><text class="t" x="123.0" y="199.0" text-anchor="middle">API Access Apps</text><text class="s" x="123.0" y="215.0" text-anchor="middle">webhook · Lambda · SSE</text><rect class="box " x="30" y="264" width="186" height="56" rx="6"/><text class="t" x="123.0" y="289.0" text-anchor="middle">Partner clouds</text><text class="s" x="123.0" y="305.0" text-anchor="middle">ST Schema connectors</text><rect class="box " x="30" y="354" width="186" height="56" rx="6"/><text class="t" x="123.0" y="379.0" text-anchor="middle">Direct-connected devices</text><text class="s" x="123.0" y="395.0" text-anchor="middle">STDK · MQTT</text><rect class="box " x="30" y="444" width="186" height="56" rx="6"/><text class="t" x="123.0" y="469.0" text-anchor="middle">Samsung OCF devices</text><text class="s" x="123.0" y="485.0" text-anchor="middle">appliances · TVs</text><rect class="box " x="30" y="548" width="186" height="236" rx="6"/><text class="t" x="123.0" y="670.5" text-anchor="middle"></text><text class="t" x="123" y="572" text-anchor="middle">SmartThings hub</text><rect class="box inner" x="42" y="586" width="162" height="26" rx="4"/><text class="s" x="123.0" y="603.0" text-anchor="middle" style="fill:var(--ink)">HubCore · Rust and C</text><rect class="box inner" x="42" y="618" width="162" height="26" rx="4"/><text class="s" x="123.0" y="635.0" text-anchor="middle" style="fill:var(--ink)">Edge drivers · Lua</text><rect class="box inner" x="42" y="650" width="162" height="26" rx="4"/><text class="s" x="123.0" y="667.0" text-anchor="middle" style="fill:var(--ink)">Drone · local rules</text><text class="s" x="123" y="704" text-anchor="middle">Zigbee · Z-Wave</text><text class="s" x="123" y="722" text-anchor="middle">Matter · Thread</text><text class="s" x="123" y="744" text-anchor="middle">radios and border router</text><text class="s" x="123" y="766" text-anchor="middle">in hubs, TVs, fridges</text><rect class="box " x="260" y="84" width="196" height="56" rx="6"/><text class="t" x="358.0" y="109.0" text-anchor="middle">REST API</text><text class="s" x="358.0" y="125.0" text-anchor="middle">api.smartthings.com/v1</text><rect class="box " x="260" y="174" width="196" height="56" rx="6"/><text class="t" x="358.0" y="199.0" text-anchor="middle">Event delivery</text><text class="s" x="358.0" y="215.0" text-anchor="middle">signed webhooks · SSE</text><rect class="box " x="260" y="264" width="196" height="56" rx="6"/><text class="t" x="358.0" y="289.0" text-anchor="middle">Schema gateway</text><text class="s" x="358.0" y="305.0" text-anchor="middle">c2c-us · c2c-eu · c2c-ap</text><rect class="box " x="260" y="354" width="196" height="56" rx="6"/><text class="t" x="358.0" y="379.0" text-anchor="middle">Great Gate</text><text class="s" x="358.0" y="395.0" text-anchor="middle">MQTT · TLS + device JWT</text><rect class="box i" x="260" y="444" width="196" height="56" rx="6"/><text class="t" x="358.0" y="469.0" text-anchor="middle">OCF cloud endpoint</text><text class="s" x="358.0" y="485.0" text-anchor="middle">CoAP over TCP + TLS</text><rect class="box r" x="260" y="600" width="196" height="56" rx="6"/><text class="t" x="358.0" y="625.0" text-anchor="middle">Hub connection tier</text><text class="s" x="358.0" y="641.0" text-anchor="middle">*.connect.smartthings.com</text><path class="edge " d="M216,112 H258" marker-end="url(#ah-hld)"/><text class="el" x="237" y="105" text-anchor="middle">HTTPS</text><path class="edge " d="M260,202 H218" marker-end="url(#ah-hld)"/><text class="el" x="239" y="195" text-anchor="middle">events</text><path class="edge " d="M218,292 H258" marker-end="url(#ah-hld)" marker-start="url(#ah-hld)"/><text class="el" x="238" y="285" text-anchor="middle">JSON</text><path class="edge " d="M216,382 H258" marker-end="url(#ah-hld)"/><text class="el" x="237" y="375" text-anchor="middle">MQTT</text><path class="edge " d="M216,472 H258" marker-end="url(#ah-hld)"/><text class="el" x="237" y="465" text-anchor="middle">CoAP</text><path class="edge " d="M216,628 H258" marker-end="url(#ah-hld)"/><text class="el" x="237" y="621" text-anchor="middle">TLS</text><path class="edge " d="M474,112 V628"/><path class="edge " d="M456,112 H474"/><path class="edge " d="M456,292 H474"/><path class="edge " d="M456,382 H474"/><path class="edge " d="M456,472 H474"/><path class="edge " d="M456,628 H474"/><path class="edge " d="M474,202 H458" marker-end="url(#ah-hld)"/><path class="edge " d="M474,190 H498" marker-end="url(#ah-hld)"/><text class="el" x="480" y="420" text-anchor="middle" transform="rotate(-90 480 420)">commands down · events up</text><rect class="box " x="500" y="84" width="212" height="56" rx="6"/><text class="t" x="606.0" y="109.0" text-anchor="middle">Identity &amp; auth</text><text class="s" x="606.0" y="125.0" text-anchor="middle">Samsung Account · OAuth 2.0</text><rect class="box " x="724" y="84" width="212" height="56" rx="6"/><text class="t" x="830.0" y="109.0" text-anchor="middle">Device Identity</text><text class="s" x="830.0" y="125.0" text-anchor="middle">device token check</text><rect class="box r hl" x="500" y="174" width="212" height="56" rx="6"/><text class="t" x="606.0" y="199.0" text-anchor="middle">Device Core</text><text class="s" x="606.0" y="215.0" text-anchor="middle">devices · last state · events</text><rect class="box r" x="724" y="174" width="212" height="56" rx="6"/><text class="t" x="830.0" y="199.0" text-anchor="middle">Components &amp; Actions</text><text class="s" x="830.0" y="215.0" text-anchor="middle">CODA · device + location</text><rect class="box " x="500" y="350" width="212" height="56" rx="6"/><text class="t" x="606.0" y="375.0" text-anchor="middle">Rules engine</text><text class="s" x="606.0" y="391.0" text-anchor="middle">Swarm hosting Hive (Rust)</text><rect class="box r" x="724" y="350" width="212" height="56" rx="6"/><text class="t" x="830.0" y="375.0" text-anchor="middle">Apps &amp; Behaviors</text><text class="s" x="830.0" y="391.0" text-anchor="middle">SmartApps · subscriptions</text><rect class="box " x="500" y="440" width="212" height="56" rx="6"/><text class="t" x="606.0" y="465.0" text-anchor="middle">Device history</text><text class="s" x="606.0" y="481.0" text-anchor="middle">/history/devices</text><rect class="box " x="724" y="440" width="212" height="56" rx="6"/><text class="t" x="830.0" y="465.0" text-anchor="middle">Health</text><text class="s" x="830.0" y="481.0" text-anchor="middle">device + hub status</text><rect class="box i" x="500" y="530" width="212" height="56" rx="6"/><text class="t" x="606.0" y="555.0" text-anchor="middle">Notifications &amp; push</text><text class="s" x="606.0" y="571.0" text-anchor="middle">design not public</text><rect class="box " x="724" y="530" width="212" height="56" rx="6"/><text class="t" x="830.0" y="555.0" text-anchor="middle">Scenes &amp; modes</text><text class="s" x="830.0" y="571.0" text-anchor="middle">manual routines · modes</text><rect class="box " x="500" y="620" width="212" height="56" rx="6"/><text class="t" x="606.0" y="645.0" text-anchor="middle">Capabilities &amp; UI</text><text class="s" x="606.0" y="661.0" text-anchor="middle">schemas · vid + mnmn</text><rect class="box " x="724" y="620" width="212" height="56" rx="6"/><text class="t" x="830.0" y="645.0" text-anchor="middle">Profiles &amp; drivers</text><text class="s" x="830.0" y="661.0" text-anchor="middle">fingerprints · channels</text><rect class="box r" x="500" y="710" width="212" height="56" rx="6"/><text class="t" x="606.0" y="735.0" text-anchor="middle">Video platform</text><text class="s" x="606.0" y="751.0" text-anchor="middle">WebRTC · clips</text><rect class="box " x="724" y="710" width="212" height="56" rx="6"/><text class="t" x="830.0" y="735.0" text-anchor="middle">Find · Energy · STHM</text><text class="s" x="830.0" y="751.0" text-anchor="middle">product services</text><rect class="box r" x="500" y="266" width="436" height="52" rx="6"/><text class="t" x="718.0" y="289.0" text-anchor="middle">Event pipeline</text><text class="s" x="718.0" y="305.0" text-anchor="middle">Kafka · Kinesis · SQS/SNS · ordered per device</text><path class="edge " d="M606,230 V264" marker-end="url(#ah-hld)"/><text class="el" x="614" y="251" text-anchor="start">emits</text><path class="edge " d="M606,318 V348" marker-end="url(#ah-hld)"/><text class="el" x="614" y="337" text-anchor="start">consumes</text><path class="edge " d="M830,318 V348" marker-end="url(#ah-hld)"/><text class="el" x="838" y="337" text-anchor="start">consumes</text><path class="edge " d="M954,112 V352"/><path class="edge " d="M936,112 H954"/><path class="edge " d="M936,202 H954"/><path class="edge " d="M936,292 H954"/><path class="edge " d="M954,112 H974" marker-end="url(#ah-hld)"/><path class="edge " d="M954,192 H974" marker-end="url(#ah-hld)"/><path class="edge " d="M954,272 H974" marker-end="url(#ah-hld)"/><path class="edge " d="M954,352 H974" marker-end="url(#ah-hld)"/><rect class="box r" x="976" y="84" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="109.0" text-anchor="middle">Cassandra</text><text class="s" x="1074.0" y="125.0" text-anchor="middle">identity · events · state</text><rect class="box r" x="976" y="164" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="189.0" text-anchor="middle">DynamoDB</text><text class="s" x="1074.0" y="205.0" text-anchor="middle">device state · mappings</text><rect class="box r" x="976" y="244" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="269.0" text-anchor="middle">Aurora MySQL</text><text class="s" x="1074.0" y="285.0" text-anchor="middle">relational data</text><rect class="box r" x="976" y="324" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="349.0" text-anchor="middle">Redis · Memcached</text><text class="s" x="1074.0" y="365.0" text-anchor="middle">caching</text><text class="zl" x="976" y="432" text-anchor="start">RUNTIME &amp; OPS</text><rect class="box r" x="976" y="444" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="469.0" text-anchor="middle">AWS regions</text><text class="s" x="1074.0" y="485.0" text-anchor="middle">NA · EU · Seoul</text><rect class="box r" x="976" y="534" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="559.0" text-anchor="middle">EKS + EC2</text><text class="s" x="1074.0" y="575.0" text-anchor="middle">Terraform · Spinnaker</text><rect class="box r" x="976" y="624" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="649.0" text-anchor="middle">Datadog · Sumo Logic</text><text class="s" x="1074.0" y="665.0" text-anchor="middle">metrics · logs</text><rect class="box r" x="976" y="714" width="196" height="56" rx="6"/><text class="t" x="1074.0" y="739.0" text-anchor="middle">Zipkin · OpenTelemetry</text><text class="s" x="1074.0" y="755.0" text-anchor="middle">tracing</text></svg></div><figcaption><b>High-level design.</b> Five device and client types enter through five protocol-specific gateways plus a hub connection tier. All of them converge on Device Core, which emits every state change onto the event pipeline. Rules, Apps &amp; Behaviors, history and notifications consume it. History, health and notification consumers are drawn without arrows to keep the figure readable.</figcaption></figure>
+  <div class="prose">
+    <h3>Ingress: one front door per kind of client</h3>
+    <p>SmartThings does not put every device behind the same endpoint. Each integration type has its own gateway, shaped for its protocol:</p>
+    <ul>
+      <li><b>REST API</b> (<code>api.smartthings.com/v1</code>) for the app and third-party API Access Apps. OAuth 2.0 bearer tokens or personal access tokens. <span class="ev d">Documented</span></li>
+      <li><b>Event delivery</b> pushes events out to integrations as signed webhooks (HTTP Signatures, RSA-SHA256) or Server-Sent Events streams. <span class="ev d">Documented</span></li>
+      <li><b>Schema gateway</b> at <code>c2c-us</code>, <code>c2c-eu</code> and <code>c2c-ap.smartthings.com</code> calls partner clouds and receives their callbacks. <span class="ev d">Documented</span></li>
+      <li><b>Great Gate</b>, the MQTT broker that direct-connected STDK devices log in to over TLS with a signed token. <span class="ev d">Documented</span></li>
+      <li><b>An OCF cloud endpoint</b> for Samsung OCF devices. Its existence is documented ("Samsung appliances … using OCF", "POST commands to OCF connect"); its internal design is not. <span class="ev d">Documented</span> <span class="ev i">Inferred</span></li>
+      <li><b>A hub connection tier</b> at <code>*.connect.smartthings.com</code>, sharded by region (for example <code>dc2-na04-useast2</code>), with a redirector named <code>usher</code>. The hub-to-cloud protocol is not public. <span class="ev r">Reported</span></li>
+    </ul>
+    <h3>Core: devices, events, automations</h3>
+    <p>The centre of gravity is <b>Device Core</b>, the team and services that own "the core APIs that all devices on the SmartThings platform use to be controlled, onboarded, listed, and reacted to": devices, their last known state and their events, at around 250 million requests an hour. A sibling team, <b>Components &amp; Device Actions (CODA)</b>, owns core device and location services. Everything downstream hangs off the <b>event pipeline</b>, which an engineering posting calls the platform's "nervous system". The rules engine, SmartApp execution, history and notifications all consume it. <span class="ev r">Reported</span></p>
+    <h3>Data and operations</h3>
+    <p>Cassandra has been a core store since the monolith split (identity replicated across Asia, Europe and North America; event data; distributed state). DynamoDB holds device state and mappings such as device-to-location for Great Gate. Aurora MySQL holds relational data. Redis and Memcached cache. The platform runs in AWS North America (us-east-1 and us-east-2), Europe (eu-west-1) and Seoul (ap-northeast-2), on a mix of EC2 fleets and EKS. <span class="ev d">Documented</span> <span class="ev r">Reported</span></p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="paths">
+  <h2><span class="n">04</span>How devices connect</h2>
+  <p class="prose">The official architecture page names four device types (hub-connected, direct-connected, cloud-connected, mobile-connected). Direct-connected splits into two very different protocols, so this guide treats it as two paths. All five converge on the same device record.</p>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1100 500" role="img" aria-label="Five integration paths into SmartThings: hub-connected, direct MQTT, direct OCF, cloud-connected via Schema and mobile-connected, all converging on Device Core." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-paths" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-paths" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><text class="zl" x="20" y="26" text-anchor="start">DEVICE</text><text class="zl" x="280" y="26" text-anchor="start">LOCAL AGENT</text><text class="zl" x="540" y="26" text-anchor="start">CLOUD INGRESS</text><text class="zl" x="820" y="26" text-anchor="start">PLATFORM</text><rect class="box " x="20" y="44" width="200" height="60" rx="6"/><text class="t" x="120.0" y="71.0" text-anchor="middle">Zigbee · Z-Wave · Matter</text><text class="s" x="120.0" y="87.0" text-anchor="middle">radio or LAN device</text><rect class="box " x="280" y="44" width="200" height="60" rx="6"/><text class="t" x="380.0" y="71.0" text-anchor="middle">SmartThings hub</text><text class="s" x="380.0" y="87.0" text-anchor="middle">Edge driver in Lua</text><path class="edge " d="M220,74 H278" marker-end="url(#ah-paths)"/><text class="el" x="250" y="67" text-anchor="middle">radio</text><path class="edge " d="M480,74 H538" marker-end="url(#ah-paths)"/><text class="el" x="510" y="67" text-anchor="middle">TLS</text><rect class="box r" x="540" y="44" width="210" height="60" rx="6"/><text class="t" x="645.0" y="71.0" text-anchor="middle">Hub connection tier</text><text class="s" x="645.0" y="87.0" text-anchor="middle">persistent hub link</text><path class="edge " d="M750,74 H818" marker-end="url(#ah-paths)"/><rect class="box " x="20" y="132" width="200" height="60" rx="6"/><text class="t" x="120.0" y="159.0" text-anchor="middle">STDK device</text><text class="s" x="120.0" y="175.0" text-anchor="middle">Wi-Fi MCU · C SDK</text><path class="edge " d="M220,162 H538" marker-end="url(#ah-paths)"/><text class="el" x="380" y="155" text-anchor="middle">MQTT over TLS · signed JWT</text><rect class="box " x="540" y="132" width="210" height="60" rx="6"/><text class="t" x="645.0" y="159.0" text-anchor="middle">Great Gate</text><text class="s" x="645.0" y="175.0" text-anchor="middle">MQTT broker</text><path class="edge " d="M750,162 H818" marker-end="url(#ah-paths)"/><rect class="box " x="20" y="220" width="200" height="60" rx="6"/><text class="t" x="120.0" y="247.0" text-anchor="middle">Samsung appliance / TV</text><text class="s" x="120.0" y="263.0" text-anchor="middle">OCF server</text><path class="edge " d="M220,250 H538" marker-end="url(#ah-paths)"/><text class="el" x="380" y="243" text-anchor="middle">CoAP over TCP + TLS</text><rect class="box i" x="540" y="220" width="210" height="60" rx="6"/><text class="t" x="645.0" y="247.0" text-anchor="middle">OCF cloud endpoint</text><text class="s" x="645.0" y="263.0" text-anchor="middle">OCF device-to-cloud</text><path class="edge " d="M750,250 H818" marker-end="url(#ah-paths)"/><rect class="box " x="20" y="308" width="200" height="60" rx="6"/><text class="t" x="120.0" y="335.0" text-anchor="middle">Partner device</text><text class="s" x="120.0" y="351.0" text-anchor="middle">vendor protocol</text><rect class="box " x="280" y="308" width="200" height="60" rx="6"/><text class="t" x="380.0" y="335.0" text-anchor="middle">Partner cloud</text><text class="s" x="380.0" y="351.0" text-anchor="middle">ST Schema connector</text><path class="edge " d="M220,338 H278" marker-end="url(#ah-paths)"/><text class="el" x="250" y="331" text-anchor="middle">vendor API</text><path class="edge " d="M480,338 H538" marker-end="url(#ah-paths)"/><text class="el" x="510" y="331" text-anchor="middle">HTTPS · JSON</text><rect class="box " x="540" y="308" width="210" height="60" rx="6"/><text class="t" x="645.0" y="335.0" text-anchor="middle">Schema gateway</text><text class="s" x="645.0" y="351.0" text-anchor="middle">c2c-{region}</text><path class="edge " d="M750,338 H818" marker-end="url(#ah-paths)"/><rect class="box " x="20" y="396" width="200" height="60" rx="6"/><text class="t" x="120.0" y="423.0" text-anchor="middle">BLE device or tag</text><text class="s" x="120.0" y="439.0" text-anchor="middle">mobile-connected</text><rect class="box " x="280" y="396" width="200" height="60" rx="6"/><text class="t" x="380.0" y="423.0" text-anchor="middle">Galaxy phone</text><text class="s" x="380.0" y="439.0" text-anchor="middle">SmartThings app</text><path class="edge " d="M220,426 H278" marker-end="url(#ah-paths)"/><text class="el" x="250" y="419" text-anchor="middle">BLE</text><path class="edge " d="M480,426 H538" marker-end="url(#ah-paths)"/><text class="el" x="510" y="419" text-anchor="middle">HTTPS</text><rect class="box " x="540" y="396" width="210" height="60" rx="6"/><text class="t" x="645.0" y="423.0" text-anchor="middle">REST API</text><text class="s" x="645.0" y="439.0" text-anchor="middle">api.smartthings.com</text><path class="edge " d="M750,426 H818" marker-end="url(#ah-paths)"/><rect class="box hl" x="820" y="44" width="260" height="412" rx="6"/><text class="t" x="950.0" y="254.5" text-anchor="middle"></text><text class="t" x="950" y="76" text-anchor="middle">Device Core</text><text class="s" x="950" y="104" text-anchor="middle">one device record per device</text><text class="s" x="950" y="124" text-anchor="middle">components → capabilities</text><text class="s" x="950" y="144" text-anchor="middle">e.g. switch.switch = on</text><text class="s" x="950" y="164" text-anchor="middle">same REST API for every path</text><text class="s" x="950" y="184" text-anchor="middle">integrationType tells</text><text class="s" x="950" y="204" text-anchor="middle">the router where to send</text><text class="s" x="950" y="224" text-anchor="middle">commands</text><rect class="box r" x="836" y="380" width="228" height="60" rx="6"/><text class="t" x="950.0" y="407.0" text-anchor="middle">Event pipeline</text><text class="s" x="950.0" y="423.0" text-anchor="middle">every state change, every path</text></svg></div><figcaption><b>Five integration paths, one device record.</b> Each path has its own protocol and gateway, but after ingress every device is the same object: components, capabilities and events. The OCF endpoint is dotted because its internal design is not public.</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Path</th><th>Typical devices</th><th>Wire protocol to cloud</th><th>Where the device logic runs</th><th>Identity and onboarding</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Hub-connected</td><td>Zigbee sensors, Z-Wave locks, Matter and Thread devices, LAN devices (Hue, Sonos)</td><td>Radio to hub; hub to cloud over a persistent link (protocol not public)</td><td>Edge driver in Lua on the hub</td><td>Radio join; fingerprint match picks a driver</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Direct-connected (MQTT)</td><td>Third-party Wi-Fi devices built on ESP32, Realtek and similar MCUs</td><td>MQTT over TLS to Great Gate, JSON or CBOR</td><td>Device firmware using the C SDK (STDK)</td><td>ED25519 key pair, serial number, BLE onboarding, JWT login</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Direct-connected (OCF)</td><td>Samsung washers, fridges, air conditioners, TVs</td><td>OCF over CoAP, TCP and TLS (OCF Device-to-Cloud spec)</td><td>Device firmware with an OCF stack (IoTivity lineage)</td><td>Manufacturer certificate; OCF onboarding and cloud sign-up</td><td><span class="ev d">Documented</span> <span class="ev i">Inferred</span></td></tr>
+      <tr><td>Cloud-connected</td><td>Brands with their own cloud: cameras, thermostats, robot vacuums</td><td>HTTPS JSON between SmartThings and the partner's Schema connector</td><td>Partner cloud; SmartThings sees normalized capabilities</td><td>OAuth 2.0 account linking, reciprocal callback tokens</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Mobile-connected</td><td>Galaxy Buds and Watch, SmartThings Find tags</td><td>BLE to a Galaxy phone; the app talks to the cloud</td><td>Phone</td><td>Paired with the phone; cannot be used in automations</td><td><span class="ev d">Documented</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p>The <code>DeviceIntegrationType</code> enum in the official SDK is the precise list: <code>BLE</code>, <code>BLE_D2D</code>, <code>DTH</code>, <code>ENDPOINT_APP</code>, <code>GROUP</code>, <code>HUB</code>, <code>IR</code>, <code>IR_OCF</code>, <code>LAN</code>, <code>MATTER</code>, <code>MOBILE</code>, <code>MQTT</code>, <code>OCF</code>, <code>PENGYOU</code>, <code>SHP</code>, <code>VIDEO</code>, <code>VIPER</code>, <code>VIRTUAL</code>, <code>WATCH</code>, <code>ZIGBEE</code>, <code>ZWAVE</code>, <code>EDGE_CHILD</code>. <code>ENDPOINT_APP</code> covers Schema and SmartApp-created devices; <code>VIPER</code> is used in the community for Samsung-built cloud integrations. <span class="ev d">Documented</span> <span class="ev i">Inferred</span></p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="model">
+  <h2><span class="n">05</span>Data model</h2>
+  <p class="prose">The data model is what makes SmartThings a platform rather than a list of integrations. Every protocol is mapped onto the same tree, and the app draws its UI from metadata attached to that tree.</p>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1060 420" role="img" aria-label="SmartThings data model: a Samsung Account owns locations; a location contains rooms, devices, modes and automations; a device has components, components have capabilities, capabilities have attributes and commands; profiles define the structure and presentations define the UI." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><rect class="box " x="20" y="150" width="170" height="54" rx="6"/><text class="t" x="105.0" y="174.0" text-anchor="middle">Samsung Account</text><text class="s" x="105.0" y="190.0" text-anchor="middle">user identity</text><rect class="box " x="210" y="150" width="170" height="54" rx="6"/><text class="t" x="295.0" y="174.0" text-anchor="middle">Location</text><text class="s" x="295.0" y="190.0" text-anchor="middle">owner · members · tz</text><rect class="box " x="410" y="40" width="170" height="54" rx="6"/><text class="t" x="495.0" y="64.0" text-anchor="middle">Rooms</text><text class="s" x="495.0" y="80.0" text-anchor="middle">groups devices</text><rect class="box hl" x="410" y="150" width="170" height="54" rx="6"/><text class="t" x="495.0" y="174.0" text-anchor="middle">Device</text><text class="s" x="495.0" y="190.0" text-anchor="middle">profile · integration type</text><rect class="box " x="410" y="260" width="170" height="54" rx="6"/><text class="t" x="495.0" y="284.0" text-anchor="middle">Modes</text><text class="s" x="495.0" y="300.0" text-anchor="middle">Home · Away · Night</text><rect class="box " x="410" y="350" width="170" height="54" rx="6"/><text class="t" x="495.0" y="374.0" text-anchor="middle">Rules · Scenes · Apps</text><text class="s" x="495.0" y="390.0" text-anchor="middle">automations</text><rect class="box " x="610" y="40" width="170" height="54" rx="6"/><text class="t" x="695.0" y="64.0" text-anchor="middle">Device profile</text><text class="s" x="695.0" y="80.0" text-anchor="middle">components + capabilities</text><rect class="box " x="810" y="40" width="170" height="54" rx="6"/><text class="t" x="895.0" y="64.0" text-anchor="middle">Presentation</text><text class="s" x="895.0" y="80.0" text-anchor="middle">vid + mnmn → app UI</text><rect class="box " x="610" y="150" width="170" height="54" rx="6"/><text class="t" x="695.0" y="174.0" text-anchor="middle">Component</text><text class="s" x="695.0" y="190.0" text-anchor="middle">main, outlet1, …</text><rect class="box " x="810" y="150" width="170" height="54" rx="6"/><text class="t" x="895.0" y="174.0" text-anchor="middle">Capability</text><text class="s" x="895.0" y="190.0" text-anchor="middle">id + version</text><rect class="box " x="720" y="300" width="150" height="54" rx="6"/><text class="t" x="795.0" y="324.0" text-anchor="middle">Attributes</text><text class="s" x="795.0" y="340.0" text-anchor="middle">state: switch = on</text><rect class="box " x="890" y="300" width="150" height="54" rx="6"/><text class="t" x="965.0" y="324.0" text-anchor="middle">Commands</text><text class="s" x="965.0" y="340.0" text-anchor="middle">actions: on(), off()</text><path class="edge " d="M190,177 H208" marker-end="url(#ah-model)"/><text class="el" x="199" y="170" text-anchor="middle">≤10</text><path class="edge " d="M380,177 H395"/><path class="edge " d="M395,67 V377"/><path class="edge " d="M395,67 H408" marker-end="url(#ah-model)"/><path class="edge " d="M395,177 H408" marker-end="url(#ah-model)"/><path class="edge " d="M395,287 H408" marker-end="url(#ah-model)"/><path class="edge " d="M395,377 H408" marker-end="url(#ah-model)"/><path class="edge soft" d="M495,150 V96" marker-end="url(#ahm-model)"/><text class="el" x="502" y="128" text-anchor="start">assigned to</text><path class="edge " d="M580,177 H608" marker-end="url(#ah-model)"/><text class="el" x="594" y="170" text-anchor="middle">1–10</text><path class="edge " d="M780,177 H808" marker-end="url(#ah-model)"/><text class="el" x="794" y="170" text-anchor="middle">1–20</text><path class="edge soft" d="M695,94 V148" marker-end="url(#ahm-model)"/><text class="el" x="702" y="126" text-anchor="start">defines</text><path class="edge soft" d="M895,94 V148" marker-end="url(#ahm-model)"/><text class="el" x="902" y="126" text-anchor="start">renders</text><path class="edge soft" d="M780,67 H808" marker-end="url(#ahm-model)"/><text class="el" x="794" y="60" text-anchor="middle">vid</text><path class="edge " d="M895,204 V250"/><path class="edge " d="M795,250 H965"/><path class="edge " d="M795,250 V298" marker-end="url(#ah-model)"/><text class="el" x="788" y="280" text-anchor="end">state</text><path class="edge " d="M965,250 V298" marker-end="url(#ah-model)"/><text class="el" x="972" y="280" text-anchor="start">actions</text></svg></div><figcaption><b>The data model.</b> Solid arrows are containment with their limits (10 locations per user, 10 components per device, 20 capabilities per component). Dotted arrows are metadata links: the profile defines the structure and the presentation, selected by <code>vid</code> + <code>mnmn</code>, tells the app how to draw it.</figcaption></figure>
+  <div class="two">
+    <div class="panel">
+      <h4>Ownership and grouping</h4>
+      <ul>
+        <li><b>Samsung Account</b> is mandatory. A user can own up to 10 locations.</li>
+        <li><b>Location</b>: one owner plus members, a country, timezone and temperature scale. Hubs, devices, rooms, modes, scenes and automations belong to the location, not to a user.</li>
+        <li><b>Room</b>: a subgroup of a location. Devices are assigned to at most one room.</li>
+        <li><b>Mode</b>: a user-defined location state (Home, Away, Night) that rules can read and set.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Device anatomy</h4>
+      <ul>
+        <li><b>Component</b>: a functional part of a device. Every device has <code>main</code>. A 3-gang switch has three components because a capability can appear only once per component. Limits: 10 components per device, 20 capabilities per component.</li>
+        <li><b>Capability</b>: a versioned schema of attributes and commands, standard (implicit <code>smartthings</code> namespace) or custom (<code>namespace.name</code>). Values outside the schema are rejected.</li>
+        <li><b>Device profile</b>: which components and capabilities a device has, plus metadata (<code>vid</code>, <code>mnmn</code>, <code>ocfDeviceType</code>).</li>
+        <li><b>Presentation</b>: how the app draws it. Identified by <code>vid</code> + <code>mnmn</code>, generated from a device configuration.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="code-label">A capability definition (custom capability, abridged)</p>
+<pre class="code">{
+  "id": "acmeco.fanSpeed",
+  "version": 1,
+  "status": "proposed",
+  "attributes": {
+    "speed": {
+      "schema": {
+        "type": "object",
+        "properties": { "value": { "type": "integer", "minimum": 0, "maximum": 4 } },
+        "required": ["value"]
+      },
+      "setter": "setSpeed"
+    }
+  },
+  "commands": {
+    "setSpeed": { "arguments": [ { "name": "speed", "schema": { "type": "integer", "minimum": 0, "maximum": 4 } } ] }
+  }
+}</pre>
+  <p class="code-label">A device record, as returned by GET /v1/devices/{deviceId} (abridged)</p>
+<pre class="code">{
+  "deviceId": "6f5ea629-4c05-4a90-a244-cc129b0a80c3",
+  "name": "Samsung-Washer",
+  "label": "Laundry room washer",
+  "manufacturerName": "Samsung Electronics",
+  "presentationId": "DA-WM-WM-000001",
+  "locationId": "…", "roomId": "…",
+  "components": [
+    { "id": "main", "capabilities": [
+        { "id": "switch", "version": 1 },
+        { "id": "washerOperatingState", "version": 1 },
+        { "id": "powerConsumptionReport", "version": 1 } ] }
+  ],
+  "type": "OCF",
+  "ocf": {
+    "ocfDeviceType": "oic.d.washer",
+    "specVersion": "core.1.1.0",
+    "manufacturerName": "Samsung Electronics",
+    "modelNumber": "…", "firmwareVersion": "…",
+    "vendorId": "DA-WM-WM-000001",
+    "lastSignupTime": "2026-05-12T08:31:22Z"
+  }
+}</pre>
+  <p class="prose">The field names are from the public API; the values are illustrative. Notice that <code>presentationId</code> and <code>vendorId</code> carry the same value: the OCF <code>vid</code> on the device becomes the key that selects the app's UI for it. <span class="ev d">Documented</span> <span class="ev i">Inferred</span></p>
+  <p class="code-label">A command and the event that confirms it</p>
+<pre class="code">POST /v1/devices/{deviceId}/commands
+{ "commands": [ { "component": "main", "capability": "switch", "command": "on", "arguments": [] } ] }
+
+200 OK
+{ "results": [ { "id": "…", "status": "ACCEPTED" } ] }     ← queued, not executed
+
+# later, delivered to subscribers as a DEVICE_EVENT
+{ "eventId": "…", "locationId": "…", "deviceId": "…", "componentId": "main",
+  "capability": "switch", "attribute": "switch", "value": "on",
+  "valueType": "string", "stateChange": true, "subscriptionName": "switch_sub" }</pre>
+</section>
+
+<!-- 06 -->
+<section id="services">
+  <h2><span class="n">06</span>Microservice catalog</h2>
+  <div class="prose">
+    <p>This is every backend component for which public evidence exists, grouped by responsibility. "Name" is the public name when one exists and a descriptive name otherwise. More than 100 services existed by 2019, so this catalog is a map of responsibilities, not a complete list of deployables.</p>
+  </div>
+
+  <h3>Named components Samsung has disclosed</h3>
+  <div class="tbl svc"><table>
+    <thead><tr><th>Name</th><th>What it is</th><th>Runs where</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Hive</td><td>Core rule-evaluation library written in Rust. Parent services feed it device state and modes.</td><td>Embedded in Swarm and Drone</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Swarm</td><td>Cloud host for Hive. Consumes the event pipeline, reads state with GET and sends commands with POST to the Device API. A small cluster runs hundreds of millions of rules a day.</td><td>Cloud</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Drone</td><td>Hub host for Hive, shipped in hub firmware. Calls HubCore's Rust API (<code>sendDeviceCommand()</code>).</td><td>Hub</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>HubCore</td><td>Hub runtime, mostly Rust and C. Owns the radios and hosts the Lua driver sandbox.</td><td>Hub</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Great Gate</td><td>MQTT gateway for direct-connected STDK devices. Validates device tokens and the device-to-location mapping.</td><td>Cloud edge</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Device Identity</td><td>Validates device tokens for Great Gate (<code>POST /v2/identity/permission</code>).</td><td>Cloud</td><td><span class="ev d">Documented</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Edge and ingress</h3>
+  <div class="tbl svc"><table>
+    <thead><tr><th>Service</th><th>Responsibility</th><th>Known technology and data</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Public REST API</td><td>Routes <code>/v1/*</code> for devices, locations, rooms, modes, scenes, rules, subscriptions, capabilities, profiles, presentations, apps, schema, drivers, channels, history. Enforces OAuth scopes and rate limits.</td><td><code>api.smartthings.com</code>; AWS API Gateway listed in postings; CloudFront CDN</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>Event delivery (webhooks and SSE)</td><td>Delivers subscribed events to API Access Apps. Signs webhooks with HTTP Signatures; retries and eventually disables failing subscriptions. Serves <code>text/event-stream</code> for SSE subscriptions.</td><td>Public keys at <code>key.smartthings.com</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>SmartApp invoker</td><td>Calls webhook or AWS Lambda SmartApps with lifecycle messages (PING, CONFIGURATION, INSTALL, UPDATE, EVENT, UNINSTALL, CONFIRMATION).</td><td>Invokes Lambda from AWS account 906037444270</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Schema gateway</td><td>Calls partner connectors (discovery, stateRefresh, command, grantCallbackAccess, integrationDeleted) and accepts their callbacks.</td><td><code>c2c-{us,eu,ap}.smartthings.com</code>; Lambda invoker account 148790070172 in us-east-1, eu-west-1, ap-northeast-1</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Great Gate (MQTT broker)</td><td>Terminates TLS and MQTT for STDK devices; maps topics <code>/v1/deviceEvents/{id}</code> and <code>/v1/commands/{id}</code> to the platform.</td><td>deviceId↔locationId mapping in DynamoDB; token audience <code>mqtts://greatgate.smartthings.com</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>OCF cloud endpoint</td><td>Terminates OCF CoAP-over-TCP sessions from Samsung appliances: account sign-up, session sign-in, token refresh, resource publish, command forwarding, observe.</td><td>Design not public; the OCF D2C spec defines what it must do (section 09)</td><td><span class="ev d">Documented</span> <span class="ev i">Inferred</span></td></tr>
+      <tr><td>Hub connection tier</td><td>Keeps the persistent hub links; forwards commands to hubs and receives hub events.</td><td><code>usher.connect.smartthings.com</code>, region shards like <code>dc2-na04-useast2</code>; team named Hub Cloud Services</td><td><span class="ev r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Identity and security</h3>
+  <div class="tbl svc"><table>
+    <thead><tr><th>Service</th><th>Responsibility</th><th>Known technology and data</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Samsung Account</td><td>User identity for every SmartThings user.</td><td>Samsung-wide service</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>SmartThings auth / OAuth server</td><td>Issues and refreshes OAuth tokens for API Access Apps (<code>/v1/oauth/authorize</code>, <code>/v1/oauth/token</code>); personal access tokens; scopes like <code>r:devices:*</code>.</td><td>Identity and auth data in Cassandra, replicated across three continents; refresh tokens stored with TTLs and time-window compaction</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>Device Identity</td><td>Validates device-signed tokens (ED25519 JWT or CWT) for MQTT devices; WWST L3 devices use X.509 certificates from the Samsung IoT Device CA.</td><td><code>/v2/identity/permission</code></td><td><span class="ev d">Documented</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Device platform</h3>
+  <div class="tbl svc"><table>
+    <thead><tr><th>Service</th><th>Responsibility</th><th>Known technology and data</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Device Core</td><td>Device registry, last known state, device events; the APIs used to control, onboard, list and react to devices. About 250M requests per hour.</td><td>Java and Kotlin; Micronaut, Spring Boot, WebFlux; DynamoDB; Kafka</td><td><span class="ev r">Reported</span></td></tr>
+      <tr><td>Components &amp; Device Actions (CODA)</td><td>Core device and location cloud services; defining and interacting with device components and events.</td><td>Not public</td><td><span class="ev r">Reported</span></td></tr>
+      <tr><td>Locations, rooms, modes</td><td>Location tree, membership, current mode.</td><td><code>/v1/locations/*</code>; rooms rate-limited to 50 requests per hour</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Capability service</td><td>Standard and custom capability definitions, versions, namespaces, i18n.</td><td><code>/v1/capabilities/*</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Device profile service</td><td>Profiles, components, categories, metadata (<code>vid</code>, <code>mnmn</code>, <code>ocfDeviceType</code>); 100 profiles per user.</td><td><code>/v1/deviceprofiles</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Presentation service</td><td>Generates device presentations from device configurations; serves dashboard, detail and automation views to the app.</td><td><code>/v1/presentation</code>, <code>/v1/presentation/deviceconfig</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Health service</td><td>Device health (ONLINE, UNHEALTHY, OFFLINE) and hub health (CONNECTED, DISCONNECTED after 60 s). A disconnected hub marks all its devices offline.</td><td><code>/devices/{id}/health</code>, <code>/installed-hubs/{id}/health</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Driver and channel distribution</td><td>Edge driver packages, channels, invitations, enrolling hubs, installing drivers on hubs, fingerprint matching.</td><td><code>/v1/drivers</code>, <code>/v1/distchannels</code>, <code>/v1/hubdevices/{hubId}</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Virtual devices</td><td>Software-only devices created through the API.</td><td><code>/v1/virtualdevices</code></td><td><span class="ev d">Documented</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Events and automation</h3>
+  <div class="tbl svc"><table>
+    <thead><tr><th>Service</th><th>Responsibility</th><th>Known technology and data</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Event pipeline</td><td>Carries every device event to mobile devices, internal systems and external integrations. Keeps per-device order while processing in parallel.</td><td>Kafka (preferred), Kinesis, SQS/SNS; Project Reactor with reactive Kafka; Cassandra</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>Rules engine (Swarm)</td><td>Cloud execution of rules created through the Rules API and app routines.</td><td>Rust (Hive) inside Swarm</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Apps &amp; Behaviors</td><td>Platform behind SmartApps, Rules and Automations: installed apps, configuration, subscriptions (40 per app), schedules (6 per app, Quartz cron).</td><td>Java, Kotlin, Groovy; Dropwizard and Ratpack; Rust for shared logic; Kinesis, SQS, SNS; DynamoDB, Aurora MySQL, Redis or Memcached; resilience4j, LaunchDarkly</td><td><span class="ev r">Reported</span></td></tr>
+      <tr><td>Scenes</td><td>Manually run routines (no triggers); <code>POST /scenes/{id}/execute</code>.</td><td><code>/v1/scenes</code></td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Device history</td><td>Device activity feed limited to events matching the capability schema.</td><td><code>/v1/history/devices</code>; store not public (likely time-windowed Cassandra)</td><td><span class="ev d">Documented</span> <span class="ev i">Inferred</span></td></tr>
+      <tr><td>Scheduler</td><td>Timer triggers for rules and SmartApp schedules.</td><td>Internal design not public</td><td><span class="ev i">Inferred</span></td></tr>
+      <tr><td>Notifications and push</td><td>Pushes device state and alerts to phones.</td><td>Not public (FCM, APNs or a Samsung push service)</td><td><span class="ev i">Inferred</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Product services</h3>
+  <div class="tbl svc"><table>
+    <thead><tr><th>Service</th><th>Responsibility</th><th>Known technology and data</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Video and IoT platform</td><td>Camera services: WebRTC, live audio/video streaming, clip recording.</td><td>Kotlin, Scala, Python; EC2, Kubernetes, Lambda; DynamoDB, ElastiCache; Kafka, Kinesis, EventBridge</td><td><span class="ev r">Reported</span></td></tr>
+      <tr><td>SmartThings Find</td><td>Locates offline Galaxy devices and tags: a device beacons after 30 minutes offline and opted-in Galaxy phones report its location.</td><td>Mobile-connected integration</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>SmartThings Home Monitor</td><td>Security arm states (Armed Away, Armed Stay, Disarmed).</td><td>Exposed only as <code>SECURITY_ARM_STATE</code> subscriptions</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Energy</td><td>Energy usage from <code>powerMeter</code>, <code>energyMeter</code> and <code>powerConsumptionReport</code> capabilities.</td><td>No public service API</td><td><span class="ev d">Documented</span></td></tr>
+      <tr><td>Certification and Console</td><td>Works with SmartThings certification, Test Suite, product registration, onboarding QR codes, analytics.</td><td>SmartThings Console (formerly Developer Workspace)</td><td><span class="ev d">Documented</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 07 -->
+<section id="ocf">
+  <h2><span class="n">07</span>OCF in depth</h2>
+  <div class="prose">
+    <p>The Open Connectivity Foundation publishes an IoT framework: a resource model, a RESTful interaction model over CoAP, a security model, and a device-to-cloud model. It is also an international standard (ISO/IEC 30118). Samsung co-founded it in 2014 as the Open Interconnect Consortium, contributed heavily to IoTivity, and was first to certify TVs, fridges and air conditioners. Everything in this section is from the OCF 2.2.8 specifications (June 2025) and the IoTivity-Lite and plgd source code unless labelled otherwise. <span class="ev d">Documented</span></p>
+  </div>
+
+  <h3>7.1 Roles and the resource model</h3>
+  <div class="prose">
+    <ul>
+      <li><b>Server</b>: a device that exposes resources. <b>Client</b>: anything that accesses them. <b>Intermediary</b>: both at once, such as a bridge or cloud proxy.</li>
+      <li><b>Platform</b>: the physical product. <b>Device</b>: a logical OCF entity on it, identified by <code>di</code> (equal to <code>doxm.deviceuuid</code>). A device also has a permanent <code>piid</code>; the platform has <code>pi</code>.</li>
+      <li><b>Resource</b>: a URI (<code>href</code>) with common properties <code>rt</code> (resource types), <code>if</code> (interfaces), <code>n</code>, <code>id</code>, plus its own properties.</li>
+      <li><b>Link</b>: a pointer to a resource with <code>anchor</code> (<code>ocf://&lt;di&gt;</code>), <code>href</code>, <code>rt</code>, <code>if</code>, <code>rel</code>, <code>p.bm</code> (bit 0 discoverable, bit 1 observable) and <code>eps</code> (endpoints such as <code>coaps://[fe80::…]:49152</code>).</li>
+      <li><b>Collection</b> (<code>oic.wk.col</code>): a resource whose value is a list of links; the batch interface fans requests out to every linked resource.</li>
+    </ul>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Resource</th><th>Type</th><th>What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><code>/oic/res</code></td><td><code>oic.wk.res</code></td><td>Discovery: the list of links to every discoverable resource, including <code>/oic/d</code>, <code>/oic/p</code>, introspection and the security resources. Default interface <code>oic.if.ll</code>.</td></tr>
+      <tr><td><code>/oic/d</code></td><td><code>oic.wk.d</code> + <code>oic.d.*</code></td><td>Device: <code>n</code>, <code>di</code>, <code>icv</code> (spec version, e.g. <code>ocf.2.0.5</code>), <code>dmv</code> (data-model versions), <code>piid</code>, optional <code>sv</code>, <code>dmn</code>, <code>dmno</code>.</td></tr>
+      <tr><td><code>/oic/p</code></td><td><code>oic.wk.p</code></td><td>Platform: <code>pi</code>, <code>mnmn</code> (manufacturer, mandatory), <code>mnmo</code> (model), <code>mnfv</code> (firmware), <code>mnhw</code>, <code>mnos</code>, <code>mnpv</code>, <code>vid</code>, and others.</td></tr>
+      <tr><td>Introspection</td><td><code>oic.wk.introspection</code></td><td>Points to a CBOR-encoded OpenAPI 2.0 file describing every resource the device implements. URI not fixed; IoTivity-Lite uses <code>/oc/wk/introspection</code>.</td></tr>
+      <tr><td>Configuration</td><td><code>oic.wk.con</code></td><td>Optional device name, location and locale. URI not fixed; IoTivity uses <code>/oc/con</code>.</td></tr>
+      <tr><td><code>/oic/mnt</code></td><td><code>oic.wk.mnt</code></td><td>Maintenance: <code>fr</code> (factory reset) and <code>rb</code> (reboot).</td></tr>
+      <tr><td><code>/oic/rd</code></td><td><code>oic.wk.rd</code></td><td>Resource directory. Exists only on the cloud; a device on the local network must not expose it.</td></tr>
+      <tr><td>Application resources</td><td><code>oic.r.*</code></td><td>The device's actual function, e.g. <code>oic.r.switch.binary</code> with property <code>value</code> (boolean), interfaces <code>oic.if.a</code> and <code>oic.if.baseline</code>, observable.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="code-label">GET /oic/res response from a smart plug (CBOR shown as JSON)</p>
+<pre class="code">[
+  { "anchor": "ocf://9b2b3c0e-5c2d-4b8e-a0a4-6c5f1d7e2f11",
+    "href": "/oic/d", "rt": ["oic.wk.d", "oic.d.smartplug"], "if": ["oic.if.r", "oic.if.baseline"],
+    "p": { "bm": 1 }, "eps": [ { "ep": "coaps://[fe80::b1d6]:49152" } ] },
+  { "anchor": "ocf://9b2b3c0e-5c2d-4b8e-a0a4-6c5f1d7e2f11",
+    "href": "/switch/0", "rt": ["oic.r.switch.binary"], "if": ["oic.if.a", "oic.if.baseline"],
+    "p": { "bm": 3 }, "eps": [ { "ep": "coaps://[fe80::b1d6]:49152" }, { "ep": "coaps+tcp://[fe80::b1d6]:49153" } ] }
+]</pre>
+
+  <h3>7.2 Interfaces and the interaction model</h3>
+  <div class="two">
+    <div class="tbl"><table>
+      <thead><tr><th>Interface</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>oic.if.baseline</code></td><td>All properties, including common ones. Mandatory on every resource.</td></tr>
+        <tr><td><code>oic.if.ll</code></td><td>Links list.</td></tr>
+        <tr><td><code>oic.if.b</code></td><td>Batch: fan out to linked resources and aggregate.</td></tr>
+        <tr><td><code>oic.if.r</code> / <code>oic.if.rw</code></td><td>Read-only / read-write.</td></tr>
+        <tr><td><code>oic.if.a</code></td><td>Actuator: retrieve, update, notify.</td></tr>
+        <tr><td><code>oic.if.s</code></td><td>Sensor: retrieve, notify.</td></tr>
+        <tr><td><code>oic.if.create</code></td><td>Create child resources in a collection.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl"><table>
+      <thead><tr><th>OCF operation</th><th>CoAP</th></tr></thead>
+      <tbody>
+        <tr><td>CREATE</td><td><code>POST ?if=oic.if.create</code></td></tr>
+        <tr><td>RETRIEVE</td><td><code>GET</code></td></tr>
+        <tr><td>UPDATE</td><td><code>POST</code> (partial update)</td></tr>
+        <tr><td>DELETE</td><td><code>DELETE</code></td></tr>
+        <tr><td>NOTIFY</td><td><code>GET</code> with Observe option (RFC 7641)</td></tr>
+        <tr><td>Payload</td><td><code>application/vnd.ocf+cbor</code>, Content-Format 10000</td></tr>
+        <tr><td>Versioning</td><td>CoAP options 2049 (accept version) and 2053 (content version)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3>7.3 The transport stack</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1000 410" role="img" aria-label="Protocol stacks compared: local OCF over CoAP, DTLS and UDP on IPv6; OCF device-to-cloud over CoAP, TLS and TCP; STDK over MQTT, TLS and TCP." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-stack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-stack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><text class="zl" x="20" y="30" text-anchor="start">LOCAL · OCF</text><rect class="box " x="20" y="44" width="300" height="50" rx="6"/><text class="t" x="170.0" y="66.0" text-anchor="middle">OCF resources · CRUDN</text><text class="s" x="170.0" y="82.0" text-anchor="middle">/oic/res · /oic/d · oic.r.*</text><rect class="box " x="20" y="102" width="300" height="50" rx="6"/><text class="t" x="170.0" y="124.0" text-anchor="middle">CBOR</text><text class="s" x="170.0" y="140.0" text-anchor="middle">Content-Format 10000</text><rect class="box hl" x="20" y="160" width="300" height="50" rx="6"/><text class="t" x="170.0" y="182.0" text-anchor="middle">CoAP</text><text class="s" x="170.0" y="198.0" text-anchor="middle">RFC 7252 · Observe 7641 · Block 7959</text><rect class="box " x="20" y="218" width="300" height="50" rx="6"/><text class="t" x="170.0" y="240.0" text-anchor="middle">DTLS 1.2</text><text class="s" x="170.0" y="256.0" text-anchor="middle">PSK or certificates</text><rect class="box " x="20" y="276" width="300" height="50" rx="6"/><text class="t" x="170.0" y="298.0" text-anchor="middle">UDP</text><text class="s" x="170.0" y="314.0" text-anchor="middle">multicast ff02::158 · port 5683</text><rect class="box " x="20" y="334" width="300" height="50" rx="6"/><text class="t" x="170.0" y="356.0" text-anchor="middle">IPv6</text><text class="s" x="170.0" y="372.0" text-anchor="middle">mandatory network layer</text><text class="zl" x="350" y="30" text-anchor="start">CLOUD · OCF DEVICE-TO-CLOUD</text><rect class="box " x="350" y="44" width="300" height="50" rx="6"/><text class="t" x="500.0" y="66.0" text-anchor="middle">OCF resources + cloud SVRs</text><text class="s" x="500.0" y="82.0" text-anchor="middle">/oic/sec/account · /oic/rd</text><rect class="box " x="350" y="102" width="300" height="50" rx="6"/><text class="t" x="500.0" y="124.0" text-anchor="middle">CBOR</text><text class="s" x="500.0" y="140.0" text-anchor="middle">Content-Format 10000</text><rect class="box hl" x="350" y="160" width="300" height="50" rx="6"/><text class="t" x="500.0" y="182.0" text-anchor="middle">CoAP over TCP</text><text class="s" x="500.0" y="198.0" text-anchor="middle">RFC 8323 · Ping/Pong keep-alive</text><rect class="box " x="350" y="218" width="300" height="50" rx="6"/><text class="t" x="500.0" y="240.0" text-anchor="middle">TLS 1.2 + ALPN</text><text class="s" x="500.0" y="256.0" text-anchor="middle">manufacturer certificate</text><rect class="box " x="350" y="276" width="300" height="50" rx="6"/><text class="t" x="500.0" y="298.0" text-anchor="middle">TCP</text><text class="s" x="500.0" y="314.0" text-anchor="middle">one long-lived connection</text><rect class="box " x="350" y="334" width="300" height="50" rx="6"/><text class="t" x="500.0" y="356.0" text-anchor="middle">IP</text><text class="s" x="500.0" y="372.0" text-anchor="middle">internet</text><text class="zl" x="680" y="30" text-anchor="start">DIRECT · STDK MQTT</text><rect class="box " x="680" y="44" width="300" height="50" rx="6"/><text class="t" x="830.0" y="66.0" text-anchor="middle">Capabilities</text><text class="s" x="830.0" y="82.0" text-anchor="middle">attributes + commands</text><rect class="box " x="680" y="102" width="300" height="50" rx="6"/><text class="t" x="830.0" y="124.0" text-anchor="middle">JSON or CBOR</text><text class="s" x="830.0" y="140.0" text-anchor="middle">per-topic variants</text><rect class="box hl" x="680" y="160" width="300" height="50" rx="6"/><text class="t" x="830.0" y="182.0" text-anchor="middle">MQTT</text><text class="s" x="830.0" y="198.0" text-anchor="middle">/v1/deviceEvents · /v1/commands</text><rect class="box " x="680" y="218" width="300" height="50" rx="6"/><text class="t" x="830.0" y="240.0" text-anchor="middle">TLS + signed JWT</text><text class="s" x="830.0" y="256.0" text-anchor="middle">server-auth TLS, device token</text><rect class="box " x="680" y="276" width="300" height="50" rx="6"/><text class="t" x="830.0" y="298.0" text-anchor="middle">TCP</text><text class="s" x="830.0" y="314.0" text-anchor="middle">to Great Gate</text><rect class="box " x="680" y="334" width="300" height="50" rx="6"/><text class="t" x="830.0" y="363.5" text-anchor="middle">IP · Wi-Fi</text></svg></div><figcaption><b>Three protocol stacks.</b> The messaging layer (highlighted) is where they differ most. Local OCF and cloud OCF share the resource model and CBOR payloads but swap UDP and DTLS for TCP and TLS. STDK devices skip OCF entirely and speak MQTT with SmartThings-defined topics.</figcaption></figure>
+  <div class="prose">
+    <ul>
+      <li><b>IPv6 is mandatory</b> as the common network layer. Devices join the All-OCF-Nodes groups <code>ff02::158</code>, <code>ff03::158</code> and <code>ff05::158</code> and listen on UDP 5683. The IPv4 address <code>224.0.1.187</code> comes from the CoAP RFC and is only an optional IPv4 build in IoTivity, not part of OCF 2.x.</li>
+      <li><b>Local</b>: CoAP over UDP, secured with DTLS. Secure endpoints are advertised per resource in <code>eps</code>; 5684 is typical, not mandated.</li>
+      <li><b>Cloud</b>: CoAP over TCP and TLS (RFC 8323) with ALPN. The side that opened the connection sends CoAP Ping (7.02); the peer answers Pong. Block-wise transfer (RFC 7959) is mandatory for clients.</li>
+      <li>OCF 2.2.8 also defines a CRUDN mapping onto MQTT, but SmartThings' MQTT path (Great Gate) uses its own topic scheme, not the OCF one.</li>
+    </ul>
+  </div>
+
+  <h3>7.4 Security: secure virtual resources</h3>
+  <p class="prose">OCF security is expressed as resources too. A device's ownership, credentials and access rules live in Secure Virtual Resources (SVRs) under <code>/oic/sec/</code>, read and written over DTLS by onboarding and provisioning tools.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>SVR</th><th>Purpose</th><th>Key properties</th></tr></thead>
+    <tbody>
+      <tr><td><code>/oic/sec/doxm</code></td><td>Device ownership transfer</td><td class="wrap"><code>oxms</code> (supported methods), <code>oxmsel</code> (selected), <code>sct</code>, <code>owned</code>, <code>deviceuuid</code>, <code>devowneruuid</code>, <code>rowneruuid</code></td></tr>
+      <tr><td><code>/oic/sec/pstat</code></td><td>Provisioning state</td><td class="wrap"><code>dos.s</code> (0 RESET, 1 RFOTM, 2 RFPRO, 3 RFNOP, 4 SRESET), <code>isop</code>, <code>cm</code>, <code>tm</code>, <code>om</code>, <code>sm</code></td></tr>
+      <tr><td><code>/oic/sec/cred</code></td><td>Credentials</td><td class="wrap"><code>credtype</code> (1 pair-wise PSK, 2 group, 8 certificate, 16 PIN…), <code>credusage</code> (<code>trustca</code>, <code>cert</code>, <code>mfgcert</code>, <code>mfgtrustca</code>…), <code>publicdata</code>, <code>privatedata</code></td></tr>
+      <tr><td><code>/oic/sec/acl2</code></td><td>Access control</td><td class="wrap">ACEs: <code>subject</code> (UUID, role, or <code>conntype</code> auth-crypt / anon-clear), <code>resources</code> (href or wildcard), <code>permission</code> bitmask C=1 R=2 U=4 D=8 N=16, <code>validity</code></td></tr>
+      <tr><td><code>/oic/sec/csr</code></td><td>Certificate signing request</td><td>PKCS#10 CSR for certificate provisioning</td></tr>
+      <tr><td><code>/oic/sec/roles</code></td><td>Asserted role certificates</td><td>Same schema as cred</td></tr>
+      <tr><td><code>/oic/sec/sp</code></td><td>Security profile</td><td class="wrap"><code>sp-baseline-v0</code> (mandatory), <code>sp-black-v0</code> (OCF-rooted certificates, AES-128, secure storage), <code>sp-blue-v0</code>, <code>sp-purple</code></td></tr>
+      <tr><td><code>/oic/sec/sdi</code></td><td>Security domain</td><td><code>uuid</code>, <code>name</code>, <code>priv</code></td></tr>
+    </tbody>
+  </table></div>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 900 290" role="img" aria-label="OCF device security state machine: RESET to RFOTM to RFPRO to RFNOP, with SRESET for soft reset and recovery." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-states" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-states" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><rect class="box " x="20" y="50" width="150" height="64" rx="6"/><text class="t" x="95.0" y="79.0" text-anchor="middle">RESET</text><text class="s" x="95.0" y="95.0" text-anchor="middle">s=0 · factory state</text><rect class="box " x="250" y="50" width="150" height="64" rx="6"/><text class="t" x="325.0" y="79.0" text-anchor="middle">RFOTM</text><text class="s" x="325.0" y="95.0" text-anchor="middle">s=1 · ready for owner</text><rect class="box " x="480" y="50" width="150" height="64" rx="6"/><text class="t" x="555.0" y="79.0" text-anchor="middle">RFPRO</text><text class="s" x="555.0" y="95.0" text-anchor="middle">s=2 · provisioning</text><rect class="box hl" x="710" y="50" width="150" height="64" rx="6"/><text class="t" x="785.0" y="79.0" text-anchor="middle">RFNOP</text><text class="s" x="785.0" y="95.0" text-anchor="middle">s=3 · normal operation</text><rect class="box " x="595" y="200" width="150" height="64" rx="6"/><text class="t" x="670.0" y="229.0" text-anchor="middle">SRESET</text><text class="s" x="670.0" y="245.0" text-anchor="middle">s=4 · owned, recovering</text><path class="edge " d="M170,72 H248" marker-end="url(#ah-states)"/><text class="el" x="210" y="65" text-anchor="middle">start OTM</text><path class="edge " d="M400,72 H478" marker-end="url(#ah-states)"/><text class="el" x="440" y="65" text-anchor="middle">owned</text><path class="edge " d="M630,72 H708" marker-end="url(#ah-states)"/><text class="el" x="670" y="65" text-anchor="middle">provisioned</text><path class="edge resp" d="M250,98 H172" marker-end="url(#ahm-states)"/><text class="el" x="210" y="128" text-anchor="middle">DOC closed</text><path class="edge resp" d="M710,98 H632" marker-end="url(#ahm-states)"/><text class="el" x="670" y="128" text-anchor="middle">re-provision</text><path class="edge " d="M785,114 V232 H747" marker-end="url(#ah-states)"/><text class="el" x="792" y="180" text-anchor="start">soft reset</text><path class="edge " d="M595,232 H555 V116" marker-end="url(#ah-states)"/><text class="el" x="548" y="180" text-anchor="end">owner recovers</text><path class="edge " d="M95,250 V116" marker-end="url(#ah-states)"/><text class="el" x="95" y="270" text-anchor="middle">hard reset or /oic/mnt fr from any state</text></svg></div><figcaption><b>OCF device states</b> (<code>/oic/sec/pstat</code> <code>dos.s</code>). Only RFNOP is operational (<code>isop = true</code>). In RFOTM the device answers only ownership requests; if the onboarding connection drops before ownership completes it falls back to RESET.</figcaption></figure>
+  <div class="prose">
+    <p>The tool that takes ownership is the <b>Onboarding Tool (OBT)</b>, which combines three services: <b>DOTS</b> (Device Ownership Transfer Service), <b>AMS</b> (Access Management Service, writes ACLs) and <b>CMS</b> (Credential Management Service, writes credentials). In a phone-based setup the phone app plays the OBT; whether the SmartThings app does exactly this for Samsung appliances is not publicly documented. <span class="ev i">Inferred</span></p>
+  </div>
+
+  <h3>7.5 Ownership transfer methods and cipher suites</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Method (oxmsel)</th><th>How the owner proves itself</th><th>Mandatory cipher suite</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>0 · Just Works</td><td>Nothing; anonymous key exchange</td><td><code>TLS_ECDH_ANON_WITH_AES_128_CBC_SHA256</code> (0xFF00)</td><td>Open to man-in-the-middle; the spec assumes a "clean-room" network. 0xFF00 is a private code point, so stock TLS libraries need patching.</td></tr>
+      <tr><td>1 · Random PIN</td><td>PIN shown by the device (display or label) and typed by the user</td><td><code>TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256</code></td><td>PSK = PBKDF2(PIN, deviceuuid, 1000 iterations). Hint <code>oic.sec.doxm.rdp:&lt;uuid&gt;</code>, identity <code>oic.sec.doxm.rdp</code>.</td></tr>
+      <tr><td>2 · Manufacturer certificate</td><td>Device presents a certificate chain from its manufacturer</td><td><code>TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8</code> on secp256r1</td><td>The device does not authenticate the OBT (no CertificateRequest).</td></tr>
+      <tr><td>Post-onboarding PSK</td><td>Owner PSK derived during onboarding</td><td><code>TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256</code></td><td>Optional <code>TLS_PSK_WITH_AES_*_CCM</code> suites.</td></tr>
+      <tr><td>Certificates</td><td>Identity certificates provisioned by CMS</td><td><code>TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8</code></td><td>256-bit and non-_8 CCM variants optional.</td></tr>
+      <tr><td>Device to OCF cloud</td><td>Device manufacturer certificate; cloud certificate validated against a provisioned trust anchor</td><td><code>TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256</code></td><td>Optional AES-256-GCM / CBC-SHA384 and an RSA suite.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="callout"><strong>Why this matters in practice</strong>Constrained devices often ship with a narrow cipher list. If a firmware update changes the suites a device offers, and the server-side selection logic does not match, onboarding fails during the TLS handshake, before any application code or metric sees the request. Monitor handshake failures by device model, not only HTTP-level errors.</p>
+  <p class="code-label">An ACE granting the cloud read, update and observe on two resources</p>
+<pre class="code">POST /oic/sec/acl2
+{ "aclist2": [
+    { "aceid": 3,
+      "subject": { "uuid": "&lt;OCF cloud UUID, same as coapcloudconf.sid&gt;" },
+      "resources": [ { "href": "/switch/0" }, { "href": "/power/0" } ],
+      "permission": 22 }          ← R(2) + U(4) + N(16)
+  ],
+  "rowneruuid": "&lt;OBT UUID&gt;" }</pre>
+
+  <h3>7.6 Device-to-cloud</h3>
+  <div class="prose">
+    <p>The OCF Device-to-Cloud and Cloud Security specifications define how a device that is already onboarded locally registers with a cloud and stays reachable. A <b>Mediator</b> (typically the phone app, implemented as part of the OBT) authorises the device, provisions the cloud address, and leaves. After that the device keeps one long-lived TLS connection to the cloud, and every remote request flows through it.</p>
+  </div>
+  <div class="two">
+    <div class="tbl"><table>
+      <thead><tr><th colspan="2">CoAPCloudConf (<code>oic.r.coapcloudconf</code>)</th></tr></thead>
+      <tbody>
+        <tr><td><code>cis</code></td><td>Cloud URL, e.g. <code>coaps+tcp://…</code>. Empty string triggers deregistration.</td></tr>
+        <tr><td><code>sid</code></td><td>Cloud UUID, matched against the CN of the cloud certificate and used as the ACE subject.</td></tr>
+        <tr><td><code>at</code></td><td>Access token or OAuth authorization code. Write-only.</td></tr>
+        <tr><td><code>apn</code></td><td>Authorization provider name.</td></tr>
+        <tr><td><code>cps</code></td><td>Status: uninitialized → readytoregister → registering → registered, or failed.</td></tr>
+        <tr><td><code>clec</code></td><td>Last error: 1 cloud error, 2 connect failure, 3 token refresh failure.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Cloud resource</th><th>Device sends</th><th>Cloud returns</th></tr></thead>
+      <tbody>
+        <tr><td><code>/oic/sec/account</code> (sign-up)</td><td><code>di</code>, <code>accesstoken</code>, <code>authprovider</code></td><td><code>accesstoken</code>, <code>refreshtoken</code>, <code>expiresin</code>, <code>uid</code></td></tr>
+        <tr><td><code>/oic/sec/session</code> (sign-in)</td><td><code>uid</code>, <code>di</code>, <code>accesstoken</code>, <code>login</code></td><td><code>expiresin</code></td></tr>
+        <tr><td><code>/oic/sec/tokenrefresh</code></td><td><code>uid</code>, <code>di</code>, <code>refreshtoken</code></td><td>new tokens</td></tr>
+        <tr><td><code>/oic/rd</code> (publish)</td><td><code>di</code>, <code>links</code>, <code>ttl</code></td><td>links with <code>ins</code></td></tr>
+        <tr><td><code>DELETE /oic/sec/account</code></td><td>token + <code>uid</code> or <code>di</code></td><td>deregistered</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="prose">
+    <ul>
+      <li>Every published link must be observable; the minimum set is <code>/oic/d</code>, <code>/oic/p</code> and the device type's mandatory resources.</li>
+      <li>For remote clients the directory rewrites each <code>href</code> as <code>/&lt;di&gt;/&lt;href&gt;</code> and points <code>eps</code> at the cloud, so identical paths on different devices stay unique. The cloud strips the prefix before forwarding.</li>
+      <li>The device sees every forwarded request as coming from the cloud's UUID, so the cloud itself must stop one user from reaching another user's device. The spec leaves that mechanism to the implementation.</li>
+      <li>A <b>Cloud Proxy</b> (<code>oic.d.cloudproxy</code>) lets devices without cloud support reach the cloud through a neighbour. <b>Wi-Fi Easy Setup</b> defines how a Mediator hands Wi-Fi credentials to a new device over soft-AP.</li>
+    </ul>
+  </div>
+
+  <h3>7.7 Bridging and Matter</h3>
+  <div class="prose">
+    <p>An OCF Bridge (<code>oic.d.bridge</code>) exposes each non-OCF device behind it as a <b>Virtual OCF Device</b> (<code>oic.d.virtual</code>) with its own <code>di</code> and security resources, listed in <code>oic.r.vodlist</code>. Mapping specs exist for Zigbee, Z-Wave, EnOcean, oneM2M, AllJoyn, and since 2024 Matter, using "derived models". OCF and Matter remain separate standards that interoperate through bridging. SmartThings does not use OCF bridging for its hub devices; the hub runs native Zigbee, Z-Wave and Matter stacks with Edge drivers. <span class="ev d">Documented</span> <span class="ev i">Inferred</span></p>
+  </div>
+
+  <h3>7.8 Where OCF shows up inside SmartThings</h3>
+  <p class="prose">The public device API has an <code>ocf</code> object whose fields line up one-to-one with OCF's <code>/oic/d</code> and <code>/oic/p</code> resources. That strongly suggests Samsung OCF devices register through an OCF device-to-cloud flow and the platform copies their identity resources into the device record. <span class="ev d">Documented</span> fields, <span class="ev i">Inferred</span> mapping.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>SmartThings <code>ocf</code> field</th><th>OCF source</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>ocfDeviceType</code></td><td><code>/oic/d</code> <code>rt</code> (<code>oic.d.*</code>)</td><td><code>oic.d.washer</code>, <code>oic.d.tv</code>, <code>x.com.st.d.*</code> (vendor)</td></tr>
+      <tr><td><code>name</code></td><td><code>/oic/d</code> <code>n</code></td><td>Device name</td></tr>
+      <tr><td><code>specVersion</code></td><td><code>/oic/d</code> <code>icv</code></td><td><code>core.1.1.0</code></td></tr>
+      <tr><td><code>verticalDomainSpecVersion</code></td><td><code>/oic/d</code> <code>dmv</code></td><td><code>res.1.1.0,sh.1.1.0</code></td></tr>
+      <tr><td><code>manufacturerName</code></td><td><code>/oic/p</code> <code>mnmn</code></td><td>Samsung Electronics</td></tr>
+      <tr><td><code>modelNumber</code>, <code>platformVersion</code>, <code>platformOS</code>, <code>hwVersion</code>, <code>firmwareVersion</code></td><td><code>/oic/p</code> <code>mnmo</code>, <code>mnpv</code>, <code>mnos</code>, <code>mnhw</code>, <code>mnfv</code></td><td>Model and firmware strings</td></tr>
+      <tr><td><code>vendorId</code></td><td><code>/oic/p</code> <code>vid</code></td><td>Also the device's <code>presentationId</code></td></tr>
+      <tr><td><code>lastSignupTime</code></td><td>Cloud sign-up (<code>/oic/sec/account</code>)</td><td>Timestamp of the last registration</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p>Other public traces: the STDK cloud sequence diagram labels the app's command step "POST commands to OCF connect"; the STDK BLE advertisement carries "OCF info" bits; Tizen documentation (Samsung Connect era) describes OCF resources being published to the cloud; and community reverse engineering of Samsung appliances found an IoTivity-derived stack using CoAP over DTLS locally and a CoAP-over-TCP codec. <span class="ev d">Documented</span> <span class="ev r">Reported</span></p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="flows">
+  <h2><span class="n">08</span>End-to-end flows</h2>
+  <p class="prose">Sequence diagrams for the flows an engineer is most likely to debug. Solid arrows are requests, dashed arrows are responses, shaded bands separate phases. Step numbers match the text below each diagram.</p>
+
+  <h3>8.1 OCF discovery on the local network</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1000 399" role="img" aria-label="OCF discovery sequence over IPv6 multicast." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="176.0" y1="58" x2="176.0" y2="393"/><line class="life" x1="500.0" y1="58" x2="500.0" y2="393"/><line class="life" x1="824.0" y1="58" x2="824.0" y2="393"/><rect class="box" x="81.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="176.0" y="29" text-anchor="middle">Client</text><text class="s" x="176.0" y="45" text-anchor="middle">phone app or OBT</text><rect class="box" x="405.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="500.0" y="29" text-anchor="middle">Multicast group</text><text class="s" x="500.0" y="45" text-anchor="middle">ff02::158 · UDP 5683</text><rect class="box" x="729.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="824.0" y="29" text-anchor="middle">OCF device</text><text class="s" x="824.0" y="45" text-anchor="middle">server</text><text class="ml" x="338.0" y="84" text-anchor="middle"><tspan class="num">1</tspan>  GET /oic/res?rt=oic.r.switch.binary (NON,</text><text class="ml" x="338.0" y="98" text-anchor="middle">multicast)</text><path class="edge" d="M176.0,107 H498.0" marker-end="url(#ah-sq1)"/><text class="ml" x="662.0" y="133" text-anchor="middle"><tspan class="num">2</tspan>  delivered to every OCF node</text><path class="edge" d="M500.0,142 H822.0" marker-end="url(#ah-sq1)"/><rect class="notebox" x="675.0" y="168" width="298.1" height="40" rx="4"/><text class="notet" x="824.0" y="185" text-anchor="middle">Devices that do not match the query stay</text><text class="notet" x="824.0" y="200" text-anchor="middle">silent</text><text class="ml" x="500.0" y="220" text-anchor="middle"><tspan class="num">3</tspan>  2.05 Content: links[] with anchor, href, rt, if, p.bm, eps</text><path class="edge resp" d="M824.0,229 H178.0" marker-end="url(#ahm-sq1)"/><text class="ml" x="500.0" y="255" text-anchor="middle"><tspan class="num">4</tspan>  GET /oic/d and /oic/p (unicast, coaps once credentials exist)</text><path class="edge" d="M176.0,264 H822.0" marker-end="url(#ah-sq1)"/><text class="ml" x="500.0" y="290" text-anchor="middle"><tspan class="num">5</tspan>  n, di, icv, dmv · mnmn, mnmo, mnfv, vid</text><path class="edge resp" d="M824.0,299 H178.0" marker-end="url(#ahm-sq1)"/><text class="ml" x="500.0" y="325" text-anchor="middle"><tspan class="num">6</tspan>  GET introspection URL</text><path class="edge" d="M176.0,334 H822.0" marker-end="url(#ah-sq1)"/><text class="ml" x="500.0" y="360" text-anchor="middle"><tspan class="num">7</tspan>  CBOR OpenAPI 2.0 description of every resource</text><path class="edge resp" d="M824.0,369 H178.0" marker-end="url(#ahm-sq1)"/></svg></div><figcaption><b>Discovery.</b> One multicast request, unicast replies from every matching device, then targeted reads of identity and introspection.</figcaption></figure>
+  <p class="prose">Unowned devices (state RFOTM) expose only <code>/oic/sec/doxm</code> and <code>/oic/sec/pstat</code> on unsecured endpoints, so an onboarding tool usually starts with multicast <code>GET /oic/sec/doxm?owned=FALSE</code> instead. <span class="ev d">Documented</span></p>
+
+  <h3>8.2 OCF onboarding with Just Works</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 900 668" role="img" aria-label="OCF Just Works onboarding sequence." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="232.0" y1="58" x2="232.0" y2="662"/><line class="life" x1="668.0" y1="58" x2="668.0" y2="662"/><rect class="box" x="137.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="232.0" y="29" text-anchor="middle">Onboarding tool</text><text class="s" x="232.0" y="45" text-anchor="middle">DOTS · AMS · CMS</text><rect class="box" x="573.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="668.0" y="29" text-anchor="middle">New OCF device</text><text class="s" x="668.0" y="45" text-anchor="middle">state RFOTM</text><rect class="phase" x="4" y="84" width="892" height="24" rx="4"/><text class="pl" x="14" y="100">UNSECURED · DEVICE IN RFOTM</text><text class="ml" x="450.0" y="120" text-anchor="middle"><tspan class="num">1</tspan>  GET /oic/sec/doxm</text><path class="edge" d="M232.0,129 H666.0" marker-end="url(#ah-sq2)"/><text class="ml" x="450.0" y="155" text-anchor="middle"><tspan class="num">2</tspan>  oxms: [0, 1, 2] · deviceuuid</text><path class="edge resp" d="M668.0,164 H234.0" marker-end="url(#ahm-sq2)"/><text class="ml" x="450.0" y="190" text-anchor="middle"><tspan class="num">3</tspan>  POST /oic/sec/doxm { oxmsel: 0 }  (Just Works)</text><path class="edge" d="M232.0,199 H666.0" marker-end="url(#ah-sq2)"/><rect class="phase" x="4" y="225" width="892" height="24" rx="4"/><text class="pl" x="14" y="241">DTLS · TLS_ECDH_ANON_WITH_AES_128_CBC_SHA256 (0xFF00) · DEVICE ONBOARDING CONNECTION</text><text class="ml" x="450.0" y="261" text-anchor="middle"><tspan class="num">4</tspan>  DTLS handshake, anonymous ECDH</text><path class="edge" d="M232.0,270 H666.0" marker-end="url(#ah-sq2)"/><text class="ml" x="450.0" y="296" text-anchor="middle"><tspan class="num">5</tspan>  POST /oic/sec/pstat { om: 4 }</text><path class="edge" d="M232.0,305 H666.0" marker-end="url(#ah-sq2)"/><text class="ml" x="450.0" y="331" text-anchor="middle"><tspan class="num">6</tspan>  POST /oic/sec/doxm { devowneruuid, deviceuuid, rowneruuid }</text><path class="edge" d="M232.0,340 H666.0" marker-end="url(#ah-sq2)"/><text class="ml" x="450.0" y="366" text-anchor="middle"><tspan class="num">7</tspan>  POST /oic/sec/acl2 and /oic/sec/pstat { rowneruuid }</text><path class="edge" d="M232.0,375 H666.0" marker-end="url(#ah-sq2)"/><text class="ml" x="450.0" y="401" text-anchor="middle"><tspan class="num">8</tspan>  POST /oic/sec/cred { credtype: 1, subjectuuid: OBT }</text><path class="edge" d="M232.0,410 H666.0" marker-end="url(#ah-sq2)"/><rect class="notebox" x="467.4" y="436" width="401.1" height="40" rx="4"/><text class="notet" x="668.0" y="453" text-anchor="middle">Device fills privatedata with the owner PSK derived from the</text><text class="notet" x="668.0" y="468" text-anchor="middle">TLS key block</text><text class="ml" x="450.0" y="488" text-anchor="middle"><tspan class="num">9</tspan>  POST /oic/sec/sdi, then /oic/sec/doxm { owned: true }</text><path class="edge" d="M232.0,497 H666.0" marker-end="url(#ah-sq2)"/><text class="ml" x="450.0" y="523" text-anchor="middle"><tspan class="num">10</tspan>  POST /oic/sec/pstat { dos.s: 2 }  → RFPRO</text><path class="edge" d="M232.0,532 H666.0" marker-end="url(#ah-sq2)"/><rect class="phase" x="4" y="558" width="892" height="24" rx="4"/><text class="pl" x="14" y="574">NEW DTLS SESSION · TLS_ECDHE_PSK WITH THE OWNER PSK</text><text class="ml" x="450.0" y="594" text-anchor="middle"><tspan class="num">11</tspan>  POST /oic/sec/acl2  (access rules)</text><path class="edge" d="M232.0,603 H666.0" marker-end="url(#ah-sq2)"/><text class="ml" x="450.0" y="629" text-anchor="middle"><tspan class="num">12</tspan>  POST /oic/sec/pstat { dos.s: 3 }  → RFNOP</text><path class="edge" d="M232.0,638 H666.0" marker-end="url(#ah-sq2)"/></svg></div><figcaption><b>Just Works ownership transfer.</b> Ownership is established over an anonymous DTLS session, then the tool reconnects with the new owner PSK to provision access rules and move the device to normal operation.</figcaption></figure>
+  <p class="prose">Order taken from IoTivity-Lite's onboarding tool; the specification fixes the states and resources, not every message. Random PIN differs only in steps 2 and 3: <code>oxmsel</code> is 1, the device shows a PIN, and the DTLS handshake uses a PSK derived from it. <span class="ev d">Documented</span></p>
+
+  <h3>8.3 OCF cloud registration: provision, sign up, sign in, publish</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1000 836" role="img" aria-label="OCF cloud provisioning, sign-up, sign-in and publish sequence." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="135.5" y1="58" x2="135.5" y2="830"/><line class="life" x1="378.5" y1="58" x2="378.5" y2="830"/><line class="life" x1="621.5" y1="58" x2="621.5" y2="830"/><line class="life" x1="864.5" y1="58" x2="864.5" y2="830"/><rect class="box" x="40.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="135.5" y="29" text-anchor="middle">Mediator</text><text class="s" x="135.5" y="45" text-anchor="middle">phone app</text><rect class="box" x="283.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="378.5" y="29" text-anchor="middle">Auth provider</text><text class="s" x="378.5" y="45" text-anchor="middle">OAuth 2.0</text><rect class="box" x="526.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="621.5" y="29" text-anchor="middle">OCF cloud</text><text class="s" x="621.5" y="45" text-anchor="middle">gateway + RD</text><rect class="box" x="769.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="864.5" y="29" text-anchor="middle">OCF device</text><text class="s" x="864.5" y="45" text-anchor="middle">already onboarded</text><rect class="phase" x="4" y="84" width="992" height="24" rx="4"/><text class="pl" x="14" y="100">MEDIATOR SIGNS IN</text><text class="ml" x="257.0" y="120" text-anchor="middle"><tspan class="num">1</tspan>  OAuth authorization code flow</text><path class="edge" d="M135.5,129 H376.5" marker-end="url(#ah-sq3)"/><text class="ml" x="257.0" y="155" text-anchor="middle"><tspan class="num">2</tspan>  access token</text><path class="edge resp" d="M378.5,164 H137.5" marker-end="url(#ahm-sq3)"/><text class="ml" x="378.5" y="190" text-anchor="middle"><tspan class="num">3</tspan>  register device di</text><path class="edge" d="M135.5,199 H619.5" marker-end="url(#ah-sq3)"/><text class="ml" x="378.5" y="225" text-anchor="middle"><tspan class="num">4</tspan>  one-time device token or auth code (at)</text><path class="edge resp" d="M621.5,234 H137.5" marker-end="url(#ahm-sq3)"/><rect class="phase" x="4" y="260" width="992" height="24" rx="4"/><text class="pl" x="14" y="276">MEDIATOR PROVISIONS THE DEVICE OVER LOCAL DTLS</text><text class="ml" x="500.0" y="296" text-anchor="middle"><tspan class="num">5</tspan>  POST coapcloudconf { cis, sid, at, apn }</text><path class="edge" d="M135.5,305 H862.5" marker-end="url(#ah-sq3)"/><rect class="notebox" x="752.7" y="331" width="223.6" height="25" rx="4"/><text class="notet" x="864.5" y="348" text-anchor="middle">cps: readytoregister</text><rect class="phase" x="4" y="368" width="992" height="24" rx="4"/><text class="pl" x="14" y="384">DEVICE CONNECTS · CoAP OVER TCP + TLS</text><text class="ml" x="743.0" y="404" text-anchor="middle"><tspan class="num">6</tspan>  TLS handshake with manufacturer</text><text class="ml" x="743.0" y="418" text-anchor="middle">certificate, ALPN</text><path class="edge" d="M864.5,427 H623.5" marker-end="url(#ah-sq3)"/><text class="ml" x="743.0" y="453" text-anchor="middle"><tspan class="num">7</tspan>  POST /oic/sec/account { di,</text><text class="ml" x="743.0" y="467" text-anchor="middle">accesstoken }  sign-up</text><path class="edge" d="M864.5,476 H623.5" marker-end="url(#ah-sq3)"/><text class="ml" x="743.0" y="502" text-anchor="middle"><tspan class="num">8</tspan>  uid, accesstoken, refreshtoken,</text><text class="ml" x="743.0" y="516" text-anchor="middle">expiresin</text><path class="edge resp" d="M621.5,525 H862.5" marker-end="url(#ahm-sq3)"/><text class="ml" x="743.0" y="551" text-anchor="middle"><tspan class="num">9</tspan>  POST /oic/sec/session { uid, di,</text><text class="ml" x="743.0" y="565" text-anchor="middle">accesstoken, login: true }</text><path class="edge" d="M864.5,574 H623.5" marker-end="url(#ah-sq3)"/><text class="ml" x="743.0" y="600" text-anchor="middle"><tspan class="num">10</tspan>  expiresin</text><path class="edge resp" d="M621.5,609 H862.5" marker-end="url(#ahm-sq3)"/><text class="ml" x="743.0" y="635" text-anchor="middle"><tspan class="num">11</tspan>  POST /oic/rd { di, links, ttl } </text><text class="ml" x="743.0" y="649" text-anchor="middle">publish</text><path class="edge" d="M864.5,658 H623.5" marker-end="url(#ah-sq3)"/><text class="ml" x="743.0" y="684" text-anchor="middle"><tspan class="num">12</tspan>  GET + Observe on published</text><text class="ml" x="743.0" y="698" text-anchor="middle">resources (plgd pattern)</text><path class="edge" d="M621.5,707 H862.5" marker-end="url(#ah-sq3)"/><rect class="phase" x="4" y="733" width="992" height="24" rx="4"/><text class="pl" x="14" y="749">STEADY STATE</text><text class="ml" x="743.0" y="769" text-anchor="middle"><tspan class="num">13</tspan>  CoAP Ping · POST</text><text class="ml" x="743.0" y="783" text-anchor="middle">/oic/sec/tokenrefresh before</text><text class="ml" x="743.0" y="797" text-anchor="middle">expiry</text><path class="edge" d="M864.5,806 H623.5" marker-end="url(#ah-sq3)"/></svg></div><figcaption><b>Device-to-cloud registration.</b> The Mediator obtains a one-time token and writes it to the device with the cloud address; the device then signs up, signs in on its TLS connection and publishes its resources.</figcaption></figure>
+  <p class="prose">This is the OCF-standard flow. In a SmartThings context the Mediator would be the SmartThings app and the authorization provider the Samsung Account; Samsung has not published its exact implementation. <span class="ev d">Documented</span> spec, <span class="ev i">Inferred</span> SmartThings mapping.</p>
+
+  <h3>8.4 Remote command through an OCF cloud</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 900 479" role="img" aria-label="Remote command through an OCF cloud." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="159.3" y1="58" x2="159.3" y2="473"/><line class="life" x1="450.0" y1="58" x2="450.0" y2="473"/><line class="life" x1="740.7" y1="58" x2="740.7" y2="473"/><rect class="box" x="64.3" y="8" width="190.0" height="50" rx="6"/><text class="t" x="159.3" y="29" text-anchor="middle">Remote client</text><text class="s" x="159.3" y="45" text-anchor="middle">same uid</text><rect class="box" x="355.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="450.0" y="29" text-anchor="middle">OCF cloud</text><text class="s" x="450.0" y="45" text-anchor="middle">RD + proxy</text><rect class="box" x="645.7" y="8" width="190.0" height="50" rx="6"/><text class="t" x="740.7" y="29" text-anchor="middle">OCF device</text><text class="s" x="740.7" y="45" text-anchor="middle">TLS session open</text><text class="ml" x="304.7" y="84" text-anchor="middle"><tspan class="num">1</tspan>  GET /oic/res (unicast, no multicast in</text><text class="ml" x="304.7" y="98" text-anchor="middle">the cloud)</text><path class="edge" d="M159.3,107 H448.0" marker-end="url(#ah-sq4)"/><text class="ml" x="304.7" y="133" text-anchor="middle"><tspan class="num">2</tspan>  links for this uid&#x27;s devices · href =</text><text class="ml" x="304.7" y="147" text-anchor="middle">/{di}/switch/0 · eps → cloud</text><path class="edge resp" d="M450.0,156 H161.3" marker-end="url(#ahm-sq4)"/><text class="ml" x="304.7" y="182" text-anchor="middle"><tspan class="num">3</tspan>  POST /{di}/switch/0 { value: true }</text><path class="edge" d="M159.3,191 H448.0" marker-end="url(#ah-sq4)"/><rect class="notebox" x="316.3" y="217" width="267.4" height="40" rx="4"/><text class="notet" x="450.0" y="234" text-anchor="middle">Strip the /{di} prefix and check that</text><text class="notet" x="450.0" y="249" text-anchor="middle">the client owns the device</text><text class="ml" x="595.3" y="269" text-anchor="middle"><tspan class="num">4</tspan>  POST /switch/0 { value: true } over the</text><text class="ml" x="595.3" y="283" text-anchor="middle">device&#x27;s TLS session</text><path class="edge" d="M450.0,292 H738.7" marker-end="url(#ah-sq4)"/><rect class="notebox" x="607.0" y="318" width="267.4" height="40" rx="4"/><text class="notet" x="740.7" y="335" text-anchor="middle">Authorize against the ACE whose subject</text><text class="notet" x="740.7" y="350" text-anchor="middle">is the cloud UUID</text><text class="ml" x="595.3" y="370" text-anchor="middle"><tspan class="num">5</tspan>  2.04 Changed</text><path class="edge resp" d="M740.7,379 H452.0" marker-end="url(#ahm-sq4)"/><text class="ml" x="304.7" y="405" text-anchor="middle"><tspan class="num">6</tspan>  2.04 Changed</text><path class="edge resp" d="M450.0,414 H161.3" marker-end="url(#ahm-sq4)"/><text class="ml" x="595.3" y="440" text-anchor="middle"><tspan class="num">7</tspan>  Observe notification { value: true }</text><path class="edge" d="M740.7,449 H452.0" marker-end="url(#ah-sq4)"/></svg></div><figcaption><b>Remote access.</b> The cloud makes every device path unique by prefixing it with the device ID, then forwards the request down the device's own connection. The device only ever sees the cloud as the requester.</figcaption></figure>
+
+  <h3>8.5 Direct-connected device onboarding (STDK over BLE, then MQTT)</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1000 839" role="img" aria-label="STDK device onboarding over BLE then registration over MQTT." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="135.5" y1="58" x2="135.5" y2="833"/><line class="life" x1="378.5" y1="58" x2="378.5" y2="833"/><line class="life" x1="621.5" y1="58" x2="621.5" y2="833"/><line class="life" x1="864.5" y1="58" x2="864.5" y2="833"/><rect class="box" x="40.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="135.5" y="29" text-anchor="middle">SmartThings app</text><text class="s" x="135.5" y="45" text-anchor="middle">phone</text><rect class="box" x="283.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="378.5" y="29" text-anchor="middle">STDK device</text><text class="s" x="378.5" y="45" text-anchor="middle">ED25519 identity</text><rect class="box" x="526.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="621.5" y="29" text-anchor="middle">Great Gate</text><text class="s" x="621.5" y="45" text-anchor="middle">MQTT broker</text><rect class="box" x="769.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="864.5" y="29" text-anchor="middle">SmartThings Cloud</text><text class="s" x="864.5" y="45" text-anchor="middle">identity · devices</text><rect class="phase" x="4" y="84" width="992" height="24" rx="4"/><text class="pl" x="14" y="100">BLE ONBOARDING</text><path class="edge" d="M378.5,120 H406.5 V138 H380.5" marker-end="url(#ah-sq5)"/><text class="ml" x="414.5" y="124" text-anchor="start"><tspan class="num">1</tspan>  advertise: company 0x0075 · UUID</text><text class="ml" x="414.5" y="138" text-anchor="start">0xFD1D · mnId · setupId</text><text class="ml" x="257.0" y="168" text-anchor="middle"><tspan class="num">2</tspan>  GATT connect · Cmd 1 DeviceInfo</text><path class="edge" d="M135.5,177 H376.5" marker-end="url(#ah-sq5)"/><text class="ml" x="257.0" y="203" text-anchor="middle"><tspan class="num">3</tspan>  Cmd 2 KeyInfo (spub, rand) →</text><text class="ml" x="257.0" y="217" text-anchor="middle">session encrypted</text><path class="edge" d="M135.5,226 H376.5" marker-end="url(#ah-sq5)"/><text class="ml" x="257.0" y="252" text-anchor="middle"><tspan class="num">4</tspan>  Cmd 3/4 confirm ownership: Just</text><text class="ml" x="257.0" y="266" text-anchor="middle">Works, QR, button or PIN</text><path class="edge" d="M135.5,275 H376.5" marker-end="url(#ah-sq5)"/><text class="ml" x="257.0" y="301" text-anchor="middle"><tspan class="num">5</tspan>  Cmd 6 Wi-Fi provisioning { ssid,</text><text class="ml" x="257.0" y="315" text-anchor="middle">password, brokerURL }</text><path class="edge" d="M135.5,324 H376.5" marker-end="url(#ah-sq5)"/><text class="ml" x="257.0" y="350" text-anchor="middle"><tspan class="num">6</tspan>  lookupId</text><path class="edge resp" d="M378.5,359 H137.5" marker-end="url(#ahm-sq5)"/><text class="ml" x="500.0" y="385" text-anchor="middle"><tspan class="num">7</tspan>  create device for this location (lookupId)</text><path class="edge" d="M135.5,394 H862.5" marker-end="url(#ah-sq5)"/><rect class="phase" x="4" y="420" width="992" height="24" rx="4"/><text class="pl" x="14" y="436">REGISTRATION OVER MQTT</text><text class="ml" x="500.0" y="456" text-anchor="middle"><tspan class="num">8</tspan>  TLS + MQTT CONNECT</text><text class="ml" x="500.0" y="470" text-anchor="middle">user=serialNumber pass=signed JWT</text><path class="edge" d="M378.5,479 H619.5" marker-end="url(#ah-sq5)"/><text class="ml" x="743.0" y="505" text-anchor="middle"><tspan class="num">9</tspan>  validate token  POST</text><text class="ml" x="743.0" y="519" text-anchor="middle">/v2/identity/permission</text><path class="edge" d="M621.5,528 H862.5" marker-end="url(#ah-sq5)"/><text class="ml" x="500.0" y="554" text-anchor="middle"><tspan class="num">10</tspan>  PUBLISH /v1/registrations</text><path class="edge" d="M378.5,563 H619.5" marker-end="url(#ah-sq5)"/><text class="ml" x="500.0" y="589" text-anchor="middle"><tspan class="num">11</tspan>  /v1/registrations/notification/{sn}</text><text class="ml" x="500.0" y="603" text-anchor="middle">→ deviceId</text><path class="edge resp" d="M621.5,612 H380.5" marker-end="url(#ahm-sq5)"/><rect class="phase" x="4" y="638" width="992" height="24" rx="4"/><text class="pl" x="14" y="654">NORMAL OPERATION</text><text class="ml" x="500.0" y="674" text-anchor="middle"><tspan class="num">12</tspan>  reconnect user=deviceId ·</text><text class="ml" x="500.0" y="688" text-anchor="middle">SUBSCRIBE /v1/commands/{deviceId}</text><path class="edge" d="M378.5,697 H619.5" marker-end="url(#ah-sq5)"/><text class="ml" x="743.0" y="723" text-anchor="middle"><tspan class="num">13</tspan>  check deviceId ↔ locationId</text><text class="ml" x="743.0" y="737" text-anchor="middle">mapping</text><path class="edge" d="M621.5,746 H862.5" marker-end="url(#ah-sq5)"/><text class="ml" x="500.0" y="772" text-anchor="middle"><tspan class="num">14</tspan>  PUBLISH</text><text class="ml" x="500.0" y="786" text-anchor="middle">/v1/deviceEvents/{deviceId}</text><text class="ml" x="500.0" y="800" text-anchor="middle">(initial state)</text><path class="edge" d="M378.5,809 H619.5" marker-end="url(#ah-sq5)"/></svg></div><figcaption><b>Direct-connected onboarding.</b> The app hands Wi-Fi credentials and the broker URL to the device over an encrypted BLE session; the device then registers with Great Gate using a token signed by its own key. Step 7 is inferred from the <code>lookupId</code> exchange.</figcaption></figure>
+  <p class="prose">The ED25519 key pair and serial number are generated at the factory (<code>stdk-keygen.py</code>) and registered in the SmartThings Console. SDK 2.0 removed soft-AP onboarding in favour of BLE. If Great Gate finds no device-to-location mapping on reconnect, the device must wipe its provisioning data and onboard again. <span class="ev d">Documented</span></p>
+
+  <h3>8.6 Zigbee device pairing through an Edge driver</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1000 610" role="img" aria-label="Zigbee device pairing through an Edge driver." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="111.2" y1="58" x2="111.2" y2="604"/><line class="life" x1="305.6" y1="58" x2="305.6" y2="604"/><line class="life" x1="500.0" y1="58" x2="500.0" y2="604"/><line class="life" x1="694.4" y1="58" x2="694.4" y2="604"/><line class="life" x1="888.8" y1="58" x2="888.8" y2="604"/><rect class="box" x="21.0" y="8" width="180.4" height="50" rx="6"/><text class="t" x="111.2" y="37" text-anchor="middle">App</text><rect class="box" x="215.4" y="8" width="180.4" height="50" rx="6"/><text class="t" x="305.6" y="29" text-anchor="middle">Cloud</text><text class="s" x="305.6" y="45" text-anchor="middle">drivers · devices</text><rect class="box" x="409.8" y="8" width="180.4" height="50" rx="6"/><text class="t" x="500.0" y="29" text-anchor="middle">Hub</text><text class="s" x="500.0" y="45" text-anchor="middle">HubCore</text><rect class="box" x="604.2" y="8" width="180.4" height="50" rx="6"/><text class="t" x="694.4" y="29" text-anchor="middle">Edge driver</text><text class="s" x="694.4" y="45" text-anchor="middle">Lua</text><rect class="box" x="798.6" y="8" width="180.4" height="50" rx="6"/><text class="t" x="888.8" y="37" text-anchor="middle">Zigbee device</text><text class="ml" x="208.4" y="84" text-anchor="middle"><tspan class="num">1</tspan>  Add device · scan nearby</text><path class="edge" d="M111.2,93 H303.6" marker-end="url(#ah-sq6)"/><text class="ml" x="402.8" y="119" text-anchor="middle"><tspan class="num">2</tspan>  open Zigbee network for</text><text class="ml" x="402.8" y="133" text-anchor="middle">joining</text><path class="edge" d="M305.6,142 H498.0" marker-end="url(#ah-sq6)"/><text class="ml" x="694.4" y="168" text-anchor="middle"><tspan class="num">3</tspan>  join + device announce</text><path class="edge" d="M888.8,177 H502.0" marker-end="url(#ah-sq6)"/><text class="ml" x="694.4" y="203" text-anchor="middle"><tspan class="num">4</tspan>  read Basic cluster, endpoints, clusters</text><path class="edge" d="M500.0,212 H886.8" marker-end="url(#ah-sq6)"/><text class="ml" x="402.8" y="238" text-anchor="middle"><tspan class="num">5</tspan>  fingerprint: manufacturer,</text><text class="ml" x="402.8" y="252" text-anchor="middle">model, clusters</text><path class="edge" d="M500.0,261 H307.6" marker-end="url(#ah-sq6)"/><rect class="notebox" x="216.2" y="287" width="178.8" height="55" rx="4"/><text class="notet" x="305.6" y="304" text-anchor="middle">Match fingerprints.yaml:</text><text class="notet" x="305.6" y="319" text-anchor="middle">manufacturer first, then</text><text class="notet" x="305.6" y="334" text-anchor="middle">best generic</text><text class="ml" x="402.8" y="354" text-anchor="middle"><tspan class="num">6</tspan>  install driver if needed ·</text><text class="ml" x="402.8" y="368" text-anchor="middle">create device record</text><path class="edge" d="M305.6,377 H498.0" marker-end="url(#ah-sq6)"/><text class="ml" x="597.2" y="403" text-anchor="middle"><tspan class="num">7</tspan>  added → init → doConfigure</text><path class="edge" d="M500.0,412 H692.4" marker-end="url(#ah-sq6)"/><text class="ml" x="791.6" y="438" text-anchor="middle"><tspan class="num">8</tspan>  ZDO Bind + ZCL</text><text class="ml" x="791.6" y="452" text-anchor="middle">ConfigureReporting</text><path class="edge" d="M694.4,461 H886.8" marker-end="url(#ah-sq6)"/><text class="ml" x="791.6" y="487" text-anchor="middle"><tspan class="num">9</tspan>  attribute report</text><path class="edge resp" d="M888.8,496 H696.4" marker-end="url(#ahm-sq6)"/><text class="ml" x="597.2" y="522" text-anchor="middle"><tspan class="num">10</tspan>  device:emit_event(switch.on())</text><path class="edge" d="M694.4,531 H502.0" marker-end="url(#ah-sq6)"/><text class="ml" x="402.8" y="557" text-anchor="middle"><tspan class="num">11</tspan>  event upload → app tile</text><text class="ml" x="402.8" y="571" text-anchor="middle">updates</text><path class="edge" d="M500.0,580 H307.6" marker-end="url(#ah-sq6)"/></svg></div><figcaption><b>Hub-connected pairing.</b> The cloud picks the driver from the device's fingerprint; the driver on the hub then configures reporting and turns Zigbee attribute reports into capability events. Step 2 is inferred; the docs describe the scan from the app's side.</figcaption></figure>
+  <p class="prose">Manufacturer-specific fingerprints always beat generic ones; among generic matches, the one matching more fields wins. Lifecycle order is fixed: <code>added</code> always triggers <code>init</code>, and <code>doConfigure</code> runs when the platform decides the device needs provisioning. <span class="ev d">Documented</span></p>
+
+  <h3>8.7 Cloud-to-cloud: SmartThings Schema linking, discovery and command</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1000 701" role="img" aria-label="SmartThings Schema cloud-to-cloud sequence: linking, discovery, command, callback." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="135.5" y1="58" x2="135.5" y2="695"/><line class="life" x1="378.5" y1="58" x2="378.5" y2="695"/><line class="life" x1="621.5" y1="58" x2="621.5" y2="695"/><line class="life" x1="864.5" y1="58" x2="864.5" y2="695"/><rect class="box" x="40.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="135.5" y="37" text-anchor="middle">User · app</text><rect class="box" x="283.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="378.5" y="29" text-anchor="middle">SmartThings</text><text class="s" x="378.5" y="45" text-anchor="middle">Schema gateway</text><rect class="box" x="526.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="621.5" y="29" text-anchor="middle">Partner OAuth</text><text class="s" x="621.5" y="45" text-anchor="middle">auth server</text><rect class="box" x="769.5" y="8" width="190.0" height="50" rx="6"/><text class="t" x="864.5" y="29" text-anchor="middle">Partner connector</text><text class="s" x="864.5" y="45" text-anchor="middle">webhook or Lambda</text><rect class="phase" x="4" y="84" width="992" height="24" rx="4"/><text class="pl" x="14" y="100">ACCOUNT LINKING</text><text class="ml" x="378.5" y="120" text-anchor="middle"><tspan class="num">1</tspan>  sign in and authorize (redirect to c2c-{region}/oauth/callback)</text><path class="edge" d="M135.5,129 H619.5" marker-end="url(#ah-sq7)"/><text class="ml" x="500.0" y="155" text-anchor="middle"><tspan class="num">2</tspan>  authorization code → partner</text><text class="ml" x="500.0" y="169" text-anchor="middle">access token</text><path class="edge resp" d="M621.5,178 H380.5" marker-end="url(#ahm-sq7)"/><text class="ml" x="621.5" y="204" text-anchor="middle"><tspan class="num">3</tspan>  grantCallbackAccess { code, callbackUrls }</text><path class="edge" d="M378.5,213 H862.5" marker-end="url(#ah-sq7)"/><text class="ml" x="621.5" y="239" text-anchor="middle"><tspan class="num">4</tspan>  accessTokenRequest → SmartThings token (24 h)</text><path class="edge" d="M864.5,248 H380.5" marker-end="url(#ah-sq7)"/><rect class="phase" x="4" y="274" width="992" height="24" rx="4"/><text class="pl" x="14" y="290">DISCOVERY AND STATE</text><text class="ml" x="621.5" y="310" text-anchor="middle"><tspan class="num">5</tspan>  discoveryRequest</text><path class="edge" d="M378.5,319 H862.5" marker-end="url(#ah-sq7)"/><text class="ml" x="621.5" y="345" text-anchor="middle"><tspan class="num">6</tspan>  devices[]: externalDeviceId, deviceHandlerType, manufacturerInfo</text><path class="edge resp" d="M864.5,354 H380.5" marker-end="url(#ahm-sq7)"/><text class="ml" x="621.5" y="380" text-anchor="middle"><tspan class="num">7</tspan>  stateRefreshRequest</text><path class="edge" d="M378.5,389 H862.5" marker-end="url(#ah-sq7)"/><text class="ml" x="621.5" y="415" text-anchor="middle"><tspan class="num">8</tspan>  deviceState[] including st.healthCheck</text><path class="edge resp" d="M864.5,424 H380.5" marker-end="url(#ahm-sq7)"/><rect class="phase" x="4" y="450" width="992" height="24" rx="4"/><text class="pl" x="14" y="466">COMMAND</text><text class="ml" x="257.0" y="486" text-anchor="middle"><tspan class="num">9</tspan>  tap On</text><path class="edge" d="M135.5,495 H376.5" marker-end="url(#ah-sq7)"/><text class="ml" x="621.5" y="521" text-anchor="middle"><tspan class="num">10</tspan>  commandRequest { st.switch, on }</text><path class="edge" d="M378.5,530 H862.5" marker-end="url(#ah-sq7)"/><text class="ml" x="621.5" y="556" text-anchor="middle"><tspan class="num">11</tspan>  deviceState, or empty and a later stateCallback</text><path class="edge resp" d="M864.5,565 H380.5" marker-end="url(#ahm-sq7)"/><rect class="phase" x="4" y="591" width="992" height="24" rx="4"/><text class="pl" x="14" y="607">PARTNER-ORIGINATED CHANGE</text><text class="ml" x="621.5" y="627" text-anchor="middle"><tspan class="num">12</tspan>  stateCallback (state + timestamps)</text><path class="edge" d="M864.5,636 H380.5" marker-end="url(#ah-sq7)"/><text class="ml" x="621.5" y="662" text-anchor="middle"><tspan class="num">13</tspan>  204 No Content</text><path class="edge resp" d="M378.5,671 H862.5" marker-end="url(#ahm-sq7)"/></svg></div><figcaption><b>Cloud-to-cloud.</b> Tokens flow both ways: SmartThings holds the partner's token to send requests, and the partner holds a SmartThings token to call back with state changes.</figcaption></figure>
+  <p class="prose">Recommended partner latencies: discovery 4 s, state refresh 5 s, command 5 s; the app gives up on a command after 25 s. Discovery repeats about every 24 hours. SmartThings access tokens issued to the partner last 24 hours. <span class="ev d">Documented</span></p>
+
+  <h3>8.8 A command from the app, routed by integration type</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1100 518" role="img" aria-label="Command path from the app, routed by integration type." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-sq8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="90.6" y1="58" x2="90.6" y2="512"/><line class="life" x1="243.7" y1="58" x2="243.7" y2="512"/><line class="life" x1="396.9" y1="58" x2="396.9" y2="512"/><line class="life" x1="550.0" y1="58" x2="550.0" y2="512"/><line class="life" x1="703.1" y1="58" x2="703.1" y2="512"/><line class="life" x1="856.3" y1="58" x2="856.3" y2="512"/><line class="life" x1="1009.4" y1="58" x2="1009.4" y2="512"/><rect class="box" x="21.0" y="8" width="139.1" height="50" rx="6"/><text class="t" x="90.6" y="37" text-anchor="middle">App</text><rect class="box" x="174.1" y="8" width="139.1" height="50" rx="6"/><text class="t" x="243.7" y="29" text-anchor="middle">REST API</text><text class="s" x="243.7" y="45" text-anchor="middle">/v1</text><rect class="box" x="327.3" y="8" width="139.1" height="50" rx="6"/><text class="t" x="396.9" y="37" text-anchor="middle">Device Core</text><rect class="box" x="480.4" y="8" width="139.1" height="50" rx="6"/><text class="t" x="550.0" y="29" text-anchor="middle">Hub + driver</text><text class="s" x="550.0" y="45" text-anchor="middle">Edge</text><rect class="box" x="633.6" y="8" width="139.1" height="50" rx="6"/><text class="t" x="703.1" y="29" text-anchor="middle">Great Gate</text><text class="s" x="703.1" y="45" text-anchor="middle">MQTT</text><rect class="box" x="786.7" y="8" width="139.1" height="50" rx="6"/><text class="t" x="856.3" y="29" text-anchor="middle">Schema gw</text><text class="s" x="856.3" y="45" text-anchor="middle">partner</text><rect class="box i" x="939.9" y="8" width="139.1" height="50" rx="6"/><text class="t" x="1009.4" y="29" text-anchor="middle">OCF endpoint</text><text class="s" x="1009.4" y="45" text-anchor="middle">CoAP/TCP</text><text class="ml" x="167.1" y="84" text-anchor="middle"><tspan class="num">1</tspan>  POST</text><text class="ml" x="167.1" y="98" text-anchor="middle">/devices/{id}/commands</text><text class="ml" x="167.1" y="112" text-anchor="middle">switch.on</text><path class="edge" d="M90.6,121 H241.7" marker-end="url(#ah-sq8)"/><text class="ml" x="320.3" y="147" text-anchor="middle"><tspan class="num">2</tspan>  check scope</text><text class="ml" x="320.3" y="161" text-anchor="middle">x:devices,</text><text class="ml" x="320.3" y="175" text-anchor="middle">capability,</text><text class="ml" x="320.3" y="189" text-anchor="middle">arguments</text><path class="edge" d="M243.7,198 H394.9" marker-end="url(#ah-sq8)"/><text class="ml" x="167.1" y="224" text-anchor="middle"><tspan class="num">3</tspan>  200 · status</text><text class="ml" x="167.1" y="238" text-anchor="middle">ACCEPTED (queued)</text><path class="edge resp" d="M243.7,247 H92.6" marker-end="url(#ahm-sq8)"/><rect class="phase" x="4" y="273" width="1092" height="24" rx="4"/><text class="pl" x="14" y="289">ROUTE BY INTEGRATION TYPE</text><text class="ml" x="473.4" y="309" text-anchor="middle"><tspan class="num">4</tspan>  ZIGBEE · ZWAVE ·</text><text class="ml" x="473.4" y="323" text-anchor="middle">MATTER · LAN: to</text><text class="ml" x="473.4" y="337" text-anchor="middle">hubId, driverId</text><path class="edge" d="M396.9,346 H548.0" marker-end="url(#ah-sq8)"/><text class="ml" x="550.0" y="372" text-anchor="middle"><tspan class="num">5</tspan>  MQTT: publish /v1/commands/{deviceId}</text><path class="edge" d="M396.9,381 H701.1" marker-end="url(#ah-sq8)"/><text class="ml" x="626.6" y="407" text-anchor="middle"><tspan class="num">6</tspan>  ENDPOINT_APP: commandRequest to partner</text><path class="edge" d="M396.9,416 H854.3" marker-end="url(#ah-sq8)"/><text class="ml" x="703.1" y="442" text-anchor="middle"><tspan class="num">7</tspan>  OCF: UPDATE on the mapped resource</text><path class="edge" d="M396.9,451 H1007.4" marker-end="url(#ah-sq8)"/><rect class="notebox" x="479.6" y="477" width="600.3" height="25" rx="4"/><text class="notet" x="779.7" y="494" text-anchor="middle">Each path executes the command and reports the new state as an event (flow 8.9)</text></svg></div><figcaption><b>Command routing.</b> One API call, four possible delivery paths. The response returns before the device acts.</figcaption></figure>
+  <p class="prose">The API answers <code>ACCEPTED</code> as soon as the command is queued. Execution is confirmed only by the state event that follows (flow 8.9). The internal router is not public; the four branches are what each integration path's documentation describes. <span class="ev d">Documented</span> branches, <span class="ev i">Inferred</span> router.</p>
+
+  <h3>8.9 An event from a device, fanned out</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1100 350" role="img" aria-label="Event fan-out: device events from Edge drivers, STDK devices, partner connectors and OCF devices go to Device Core, then the event pipeline, then history, rules, subscriptions and app updates." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-fanout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-fanout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><rect class="box " x="20" y="40" width="190" height="56" rx="6"/><text class="t" x="115.0" y="65.0" text-anchor="middle">Edge driver</text><text class="s" x="115.0" y="81.0" text-anchor="middle">device:emit_event()</text><rect class="box " x="20" y="120" width="190" height="56" rx="6"/><text class="t" x="115.0" y="145.0" text-anchor="middle">STDK device</text><text class="s" x="115.0" y="161.0" text-anchor="middle">/v1/deviceEvents/{id}</text><rect class="box " x="20" y="200" width="190" height="56" rx="6"/><text class="t" x="115.0" y="225.0" text-anchor="middle">Partner connector</text><text class="s" x="115.0" y="241.0" text-anchor="middle">stateCallback</text><rect class="box i" x="20" y="280" width="190" height="56" rx="6"/><text class="t" x="115.0" y="305.0" text-anchor="middle">OCF device</text><text class="s" x="115.0" y="321.0" text-anchor="middle">Observe notification</text><path class="edge " d="M240,68 V308"/><path class="edge " d="M210,68 H240"/><path class="edge " d="M210,148 H240"/><path class="edge " d="M210,228 H240"/><path class="edge " d="M210,308 H240"/><path class="edge " d="M240,188 H268" marker-end="url(#ah-fanout)"/><rect class="box hl" x="270" y="143" width="190" height="90" rx="6"/><text class="t" x="365.0" y="178.0" text-anchor="middle">Device Core</text><text class="s" x="365.0" y="194.0" text-anchor="middle">validate against capability</text><text class="s" x="365.0" y="208.0" text-anchor="middle">update last known state</text><path class="edge " d="M460,188 H518" marker-end="url(#ah-fanout)"/><text class="el" x="489" y="181" text-anchor="middle">event</text><rect class="box r" x="520" y="143" width="190" height="90" rx="6"/><text class="t" x="615.0" y="178.0" text-anchor="middle">Event pipeline</text><text class="s" x="615.0" y="194.0" text-anchor="middle">keyed by device</text><text class="s" x="615.0" y="208.0" text-anchor="middle">ordered, at-least-once</text><path class="edge " d="M710,188 H745"/><path class="edge " d="M745,68 V308"/><path class="edge " d="M745,68 H778" marker-end="url(#ah-fanout)"/><rect class="box " x="780" y="40" width="200" height="56" rx="6"/><text class="t" x="880.0" y="65.0" text-anchor="middle">Device history</text><text class="s" x="880.0" y="81.0" text-anchor="middle">/history/devices</text><path class="edge " d="M745,148 H778" marker-end="url(#ah-fanout)"/><rect class="box " x="780" y="120" width="200" height="56" rx="6"/><text class="t" x="880.0" y="145.0" text-anchor="middle">Rules · Swarm</text><text class="s" x="880.0" y="161.0" text-anchor="middle">cloud automations</text><path class="edge " d="M745,228 H778" marker-end="url(#ah-fanout)"/><rect class="box " x="780" y="200" width="200" height="56" rx="6"/><text class="t" x="880.0" y="225.0" text-anchor="middle">Subscriptions</text><text class="s" x="880.0" y="241.0" text-anchor="middle">webhooks · SSE</text><path class="edge " d="M745,308 H778" marker-end="url(#ah-fanout)"/><rect class="box i" x="780" y="280" width="200" height="56" rx="6"/><text class="t" x="880.0" y="305.0" text-anchor="middle">App updates · push</text><text class="s" x="880.0" y="321.0" text-anchor="middle">dashboard tiles</text><text class="el" x="20" y="24" text-anchor="start">Hub-local rules evaluate in Drone before the event leaves the hub</text></svg></div><figcaption><b>Event fan-out.</b> Four sources, one validation step, one ordered stream, many consumers. Consumers must tolerate duplicates: webhook delivery retries until it gets a 200.</figcaption></figure>
+  <p class="prose">If every device and service in a rule is hub-local, the hub's Drone evaluates it before the event reaches the cloud. That is the latency win Edge was built for. <span class="ev d">Documented</span></p>
+</section>
+
+<!-- 09 -->
+<section id="lld">
+  <h2><span class="n">09</span>Low-level design</h2>
+
+  <h3>9.1 Command path</h3>
+  <div class="prose">
+    <ul>
+      <li><b>Asynchronous by contract.</b> <code>POST /devices/{id}/commands</code> returns <code>results[].status = ACCEPTED</code>. Clients must treat the following <code>DEVICE_EVENT</code> as the confirmation. This decouples the API's latency from a sleepy Zigbee device or a slow partner cloud. <span class="ev d">Documented</span></li>
+      <li><b>Validation before routing.</b> The command must match a capability on the named component and the capability's argument schema; up to 10 commands per request. <span class="ev d">Documented</span></li>
+      <li><b>Routing key</b> is the device's integration type and its executing location: a <code>hubId</code> and <code>driverId</code> for Edge devices, the device's MQTT session for STDK, the partner's connector for Schema, the device's cloud session for OCF. <span class="ev i">Inferred</span></li>
+      <li><b>Limits</b>: 12 commands per minute per device in the guardrails page (another page observes 120 per 60 s); Schema commands time out at 25 s in the app. <span class="ev d">Documented</span></li>
+      <li><b>Ordering</b>: commands and events for one device must stay in order end to end. The public engineering talk on reactive Kafka is specifically about "maintaining parallelism and ordering". The usual design is to key messages by device ID so each device's traffic lands on one partition and one consumer at a time. <span class="ev r">Reported</span> <span class="ev i">Inferred</span></li>
+    </ul>
+  </div>
+
+  <h3>9.2 Event pipeline</h3>
+  <div class="prose">
+    <ul>
+      <li>Every device event is validated against the capability schema (wrong values are rejected), applied to the last known state, and published to the pipeline. Events are at most 10 KiB; a device may send up to 50 state events per request. <span class="ev d">Documented</span></li>
+      <li>Consumers include the cloud rules engine (Swarm), subscription delivery (webhooks and SSE), device history and app updates. <span class="ev d">Documented</span> <span class="ev i">Inferred</span> for history and push.</li>
+      <li>Throughput is "thousands of records per second" per consumer in the 2024 talk, using Project Reactor with backpressure. <span class="ev r">Reported</span></li>
+      <li>Webhook delivery retries on non-200 and eventually disables the subscription. Consumers should therefore be idempotent, deduplicating on <code>eventId</code>. <span class="ev d">Documented</span> <span class="ev i">Inferred</span></li>
+    </ul>
+  </div>
+
+  <h3>9.3 Rules engine</h3>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="Rules engine placement: a rule runs on the hub in Drone if every participant is local, otherwise in the cloud in Swarm; both embed the same Hive evaluator." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-rules" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-rules" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><rect class="box " x="20" y="123" width="180" height="64" rx="6"/><text class="t" x="110.0" y="152.0" text-anchor="middle">Rules API</text><text class="s" x="110.0" y="168.0" text-anchor="middle">POST /v1/rules</text><rect class="box " x="250" y="123" width="190" height="64" rx="6"/><text class="t" x="345.0" y="152.0" text-anchor="middle">Placement check</text><text class="s" x="345.0" y="168.0" text-anchor="middle">every device and service local?</text><rect class="box " x="510" y="24" width="220" height="100" rx="6"/><text class="t" x="620.0" y="78.5" text-anchor="middle"></text><text class="t" x="620" y="46" text-anchor="middle">Swarm · cloud</text><rect class="box chip" x="530" y="58" width="180" height="26" rx="4"/><text class="chipt" x="620.0" y="75.0" text-anchor="middle">Hive rule evaluator</text><text class="s" x="620" y="108" text-anchor="middle">consumes the event pipeline</text><rect class="box " x="510" y="186" width="220" height="100" rx="6"/><text class="t" x="620.0" y="240.5" text-anchor="middle"></text><text class="t" x="620" y="208" text-anchor="middle">Drone · hub firmware</text><rect class="box chip" x="530" y="220" width="180" height="26" rx="4"/><text class="chipt" x="620.0" y="237.0" text-anchor="middle">Hive rule evaluator</text><text class="s" x="620" y="270" text-anchor="middle">events straight from HubCore</text><rect class="box " x="790" y="42" width="190" height="64" rx="6"/><text class="t" x="885.0" y="71.0" text-anchor="middle">Device API</text><text class="s" x="885.0" y="87.0" text-anchor="middle">GET state · POST commands</text><rect class="box " x="790" y="204" width="190" height="64" rx="6"/><text class="t" x="885.0" y="233.0" text-anchor="middle">HubCore</text><text class="s" x="885.0" y="249.0" text-anchor="middle">sendDeviceCommand() → radios</text><path class="edge " d="M200,155 H248" marker-end="url(#ah-rules)"/><path class="edge " d="M440,155 H470 V74 H508" marker-end="url(#ah-rules)"/><text class="el" x="478" y="112" text-anchor="start">no</text><path class="edge " d="M440,155 H470 V236 H508" marker-end="url(#ah-rules)"/><text class="el" x="478" y="206" text-anchor="start">yes</text><path class="edge " d="M730,74 H788" marker-end="url(#ah-rules)"/><text class="el" x="759" y="67" text-anchor="middle">HTTP</text><path class="edge " d="M730,236 H788" marker-end="url(#ah-rules)"/><text class="el" x="759" y="229" text-anchor="middle">Rust API</text></svg></div><figcaption><b>One engine, two hosts.</b> Hive is the same Rust library in both places. The placement decision is what moves a rule's latency from a cloud round trip to a local call, and keeps it working when the internet is down.</figcaption></figure>
+  <p class="code-label">A rule: turn on the porch light when the door opens (abridged)</p>
+<pre class="code">POST /v1/rules?locationId={locationId}
+{ "name": "Porch light on door open",
+  "actions": [ { "if": {
+      "equals": {
+        "left":  { "device": { "devices": ["{doorSensorId}"], "component": "main",
+                               "capability": "contactSensor", "attribute": "contact" } },
+        "right": { "string": "open" } },
+      "then": [ { "command": { "devices": ["{porchLightId}"],
+                  "commands": [ { "component": "main", "capability": "switch", "command": "on" } ] } } ] } } ] }</pre>
+  <div class="prose">
+    <p>Operands can be devices, the location mode, constants or time references; conditions include <code>equals</code>, <code>greaterThan</code>, <code>between</code>, <code>changes</code> and <code>remains</code>; actions include <code>if</code>, <code>sleep</code>, <code>command</code> and <code>every</code>. With <code>trigger: Auto</code> (the default) the engine decides which operands trigger evaluation. Routines created in the app are a superset of the Rules API and do not appear in <code>GET /v1/rules</code>. <span class="ev d">Documented</span></p>
+  </div>
+
+  <h3>9.4 Edge driver runtime on the hub</h3>
+  <div class="two">
+    <div class="panel">
+      <h4>Package layout</h4>
+<pre class="code">my-driver/
+├── config.yaml          name, packageKey, permissions (zigbee | zwave | matter | lan)
+├── fingerprints.yaml    which devices this driver claims
+├── search-parameters.yaml   mDNS / SSDP pre-scan (LAN only)
+├── profiles/
+│   └── switch.yaml      components → capabilities
+└── src/
+    └── init.lua         Driver(...):run()</pre>
+    </div>
+    <div class="panel">
+      <h4>Runtime rules</h4>
+      <ul>
+        <li>Lua only, inside a second sandbox layer under HubCore; only Lua libraries.</li>
+        <li>Single-threaded per driver, with coroutine-based non-blocking sockets (LuaSocket TCP, TLS, UDP, multicast).</li>
+        <li>One driver can serve many device types; distributed through channels a hub enrols in.</li>
+        <li>Live logs come straight from the hub: <code>smartthings edge:drivers:logcat</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Lifecycle event</th><th>When it fires</th><th>Typical work</th></tr></thead>
+    <tbody>
+      <tr><td><code>added</code></td><td>First time a device is assigned to the driver</td><td>Set initial state; always followed by <code>init</code></td></tr>
+      <tr><td><code>init</code></td><td>Every time the device object is created (boot, driver restart)</td><td>Register timers and handlers</td></tr>
+      <tr><td><code>doConfigure</code></td><td>Platform decides the device needs provisioning</td><td>Zigbee bind and reporting configuration; refresh</td></tr>
+      <tr><td><code>driverSwitched</code></td><td>Device moves to this driver</td><td>Set <code>provisioning_state</code> to PROVISIONED or NONFUNCTIONAL</td></tr>
+      <tr><td><code>infoChanged</code></td><td>Preferences or metadata changed</td><td>Compare with <code>old_st_store</code> and reconfigure</td></tr>
+      <tr><td><code>removed</code></td><td>Device deleted</td><td>Clean up</td></tr>
+    </tbody>
+  </table></div>
+<pre class="code">local capabilities = require "st.capabilities"
+local ZigbeeDriver = require "st.zigbee"
+local defaults = require "st.zigbee.defaults"
+
+local driver = ZigbeeDriver("my-zigbee-switch", {
+  supported_capabilities = { capabilities.switch, capabilities.powerMeter },
+  lifecycle_handlers = {
+    doConfigure = function(drv, device) device:configure() end,   -- bind + ConfigureReporting
+  },
+})
+defaults.register_for_default_handlers(driver, driver.supported_capabilities)
+driver:run()</pre>
+
+  <h3>9.5 Great Gate and the MQTT device protocol</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Direction</th><th>Topic</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Device → cloud</td><td><code>/v1/registrations</code></td><td>First registration, using the serial number as MQTT username</td></tr>
+      <tr><td>Cloud → device</td><td><code>/v1/registrations/notification/{serial}</code></td><td>Registration result, including the assigned <code>deviceId</code></td></tr>
+      <tr><td>Device → cloud</td><td><code>/v1/deviceEvents/{deviceId}</code></td><td>Capability attribute events</td></tr>
+      <tr><td>Cloud → device</td><td><code>/v1/commands/{deviceId}</code></td><td>Capability commands</td></tr>
+      <tr><td>Cloud → device</td><td><code>/v1/notifications/{deviceId}</code></td><td>Platform notifications (e.g. device deleted, preferences)</td></tr>
+      <tr><td>Device → cloud</td><td><code>/v1/health</code></td><td>Health ping</td></tr>
+      <tr><td>Device → cloud</td><td><code>/v1/devices/create|update|get|delete</code>, <code>/v1/devices/preferences/get</code>, <code>/v1/devices/updateStatus</code></td><td>Device record management</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <ul>
+      <li>Each topic has a <code>/cbor</code> variant; payloads are JSON or CBOR.</li>
+      <li>TLS is server-authenticated only. The device authenticates at the MQTT layer: username is the serial number before registration and the <code>deviceId</code> after; password is a JWT or CWT signed with the device's ED25519 private key, audience <code>mqtts://greatgate.smartthings.com</code>.</li>
+      <li>The SDK runs two MQTT clients: one for registration and one for normal traffic.</li>
+      <li>Device states: INIT → ONBOARDING_READY → ONBOARDING_START → ONBOARDING_NEED_CONFIRM → ONBOARDED → CLOUD_CONNECTED, with CLOUD_DISCONNECTED on loss.</li>
+      <li>The broker URL is handed to the device during onboarding and stored in non-volatile memory, not hard-coded, which lets the platform move devices between broker clusters.</li>
+    </ul>
+    <p><span class="ev d">Documented</span> in the <code>st-device-sdk-c</code> repository.</p>
+  </div>
+
+  <h3>9.6 What an OCF cloud gateway has to do</h3>
+  <p class="prose">Samsung's OCF gateway is not public, but the OCF specification fixes its responsibilities, and plgd hub (the open-source, cloud-native implementation of the OCF Cloud specification) shows one way to build it. Use this as a reference design, not as a description of SmartThings. <span class="ev d">Documented</span> for plgd.</p>
+  <figure class="dia"><div class="scroll"><svg viewBox="0 0 1100 320" role="img" aria-label="Reference OCF cloud (plgd hub): devices connect to the coap-gateway; commands go through the resource-aggregate into an event store and a NATS bus; the resource-directory and gateways consume events." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-plgd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-plgd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><rect class="box " x="20" y="130" width="150" height="64" rx="6"/><text class="t" x="95.0" y="159.0" text-anchor="middle">OCF device</text><text class="s" x="95.0" y="175.0" text-anchor="middle">cloud client</text><rect class="box " x="230" y="30" width="180" height="60" rx="6"/><text class="t" x="320.0" y="57.0" text-anchor="middle">Event store</text><text class="s" x="320.0" y="73.0" text-anchor="middle">MongoDB or CQL</text><rect class="box hl" x="230" y="130" width="180" height="64" rx="6"/><text class="t" x="320.0" y="159.0" text-anchor="middle">coap-gateway</text><text class="s" x="320.0" y="175.0" text-anchor="middle">device TCP + TLS sessions</text><rect class="box " x="230" y="240" width="180" height="60" rx="6"/><text class="t" x="320.0" y="267.0" text-anchor="middle">identity-store</text><text class="s" x="320.0" y="283.0" text-anchor="middle">device ↔ owner</text><rect class="box " x="470" y="30" width="200" height="64" rx="6"/><text class="t" x="570.0" y="59.0" text-anchor="middle">resource-aggregate</text><text class="s" x="570.0" y="75.0" text-anchor="middle">commands → events</text><rect class="box " x="760" y="30" width="200" height="64" rx="6"/><text class="t" x="860.0" y="59.0" text-anchor="middle">grpc / http gateway</text><text class="s" x="860.0" y="75.0" text-anchor="middle">client API</text><rect class="box " x="990" y="30" width="96" height="64" rx="6"/><text class="t" x="1038.0" y="59.0" text-anchor="middle">Client</text><text class="s" x="1038.0" y="75.0" text-anchor="middle">app</text><rect class="box " x="470" y="140" width="490" height="40" rx="6"/><text class="t" x="715.0" y="164.5" text-anchor="middle">NATS event bus</text><rect class="box " x="470" y="230" width="200" height="64" rx="6"/><text class="t" x="570.0" y="259.0" text-anchor="middle">resource-directory</text><text class="s" x="570.0" y="275.0" text-anchor="middle">read model: links + state</text><rect class="box " x="760" y="230" width="200" height="64" rx="6"/><text class="t" x="860.0" y="259.0" text-anchor="middle">cloud2cloud gateway</text><text class="s" x="860.0" y="275.0" text-anchor="middle">OCF Cloud API (UCI)</text><path class="edge " d="M170,162 H228" marker-end="url(#ah-plgd)" marker-start="url(#ah-plgd)"/><text class="el" x="199" y="155" text-anchor="middle">CoAP/TCP</text><path class="edge " d="M470,56 H412" marker-end="url(#ah-plgd)"/><text class="el" x="441" y="49" text-anchor="middle">append</text><path class="edge " d="M410,150 H440 V84 H468" marker-end="url(#ah-plgd)"/><path class="edge " d="M470,160 H412" marker-end="url(#ah-plgd)"/><text class="el" x="441" y="153" text-anchor="middle">commands</text><path class="edge " d="M570,94 V138" marker-end="url(#ah-plgd)"/><text class="el" x="577" y="120" text-anchor="start">publish</text><path class="edge " d="M570,180 V228" marker-end="url(#ah-plgd)"/><text class="el" x="577" y="208" text-anchor="start">project</text><path class="edge " d="M760,62 H672" marker-end="url(#ah-plgd)"/><text class="el" x="716" y="55" text-anchor="middle">UpdateResource</text><path class="edge " d="M860,140 V96" marker-end="url(#ah-plgd)"/><text class="el" x="867" y="122" text-anchor="start">SubscribeToEvents</text><path class="edge " d="M990,62 H962" marker-end="url(#ah-plgd)"/><path class="edge " d="M860,180 V228" marker-end="url(#ah-plgd)"/><text class="el" x="867" y="208" text-anchor="start">events</text><path class="edge " d="M320,194 V238" marker-end="url(#ah-plgd)"/><text class="el" x="327" y="222" text-anchor="start">ownership</text></svg></div><figcaption><b>A reference OCF cloud (plgd hub), not SmartThings.</b> Commands enter at the client gateway, become events in the resource-aggregate, travel over NATS to the coap-gateway that holds the device's connection, and come back as resource-changed events. Reads come from the resource-directory projection.</figcaption></figure>
+  <div class="prose">
+    <ol>
+      <li><b>Hold one TLS connection per device.</b> Authenticate the device by manufacturer certificate; present a certificate whose CN carries the cloud UUID (<code>sid</code>). Answer CoAP Ping with Pong.</li>
+      <li><b>Implement the cloud security resources.</b> Sign-up exchanges the one-time <code>at</code> (plgd treats it as an OAuth authorization code) for access and refresh tokens; sign-in binds the TCP connection to (<code>uid</code>, <code>di</code>); token refresh before <code>expiresin</code>.</li>
+      <li><b>Run a resource directory.</b> Accept publishes with a TTL, assign <code>ins</code>, reject non-observable links, and answer remote discovery with only that user's devices.</li>
+      <li><b>Observe what was published.</b> plgd observes every published resource right after publish, so the cloud always has current state without polling.</li>
+      <li><b>Forward commands.</b> Strip the <code>/&lt;di&gt;</code> prefix and send the CoAP request down the device's connection; answer Service Unavailable if the device is offline.</li>
+      <li><b>Separate commands and reads.</b> plgd uses CQRS: the resource-aggregate validates commands and appends events with optimistic concurrency; the resource-directory is an in-memory read model; NATS carries events between them.</li>
+      <li><b>Guard against privilege escalation.</b> The device trusts the cloud's identity, so the cloud must enforce per-user ownership (plgd's identity-store) before forwarding anything.</li>
+    </ol>
+  </div>
+
+  <h3>9.7 Public REST API surface</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>Main paths (base <code>https://api.smartthings.com/v1</code>)</th></tr></thead>
+    <tbody>
+      <tr><td>Devices</td><td class="wrap"><code>GET /devices?capability=&amp;locationId=&amp;includeStatus=</code>, <code>GET|PUT|DELETE /devices/{id}</code>, <code>/devices/{id}/status</code>, <code>/devices/{id}/components/{c}/capabilities/{cap}/status</code>, <code>POST /devices/{id}/commands</code>, <code>POST /devices/{id}/events</code>, <code>/devices/{id}/health</code>, <code>/devices/{id}/preferences</code></td></tr>
+      <tr><td>History</td><td class="wrap"><code>GET /history/devices?locationId=&amp;deviceId=&amp;before=&amp;after=</code></td></tr>
+      <tr><td>Locations</td><td class="wrap"><code>/locations</code>, <code>/locations/{id}/rooms</code>, <code>/locations/{id}/modes</code>, <code>/locations/{id}/modes/current</code></td></tr>
+      <tr><td>Automation</td><td class="wrap"><code>/rules?locationId=</code>, <code>POST /rules/execute/{id}</code>, <code>/scenes</code>, <code>POST /scenes/{id}/execute</code></td></tr>
+      <tr><td>Apps</td><td class="wrap"><code>/apps</code>, <code>/apps/{id}/oauth</code>, <code>/installedapps/{id}</code>, <code>/installedapps/{id}/subscriptions</code>, <code>/installedapps/{id}/schedules</code>, <code>/sse/subscriptions</code></td></tr>
+      <tr><td>Device metadata</td><td class="wrap"><code>/capabilities</code>, <code>/capabilities/namespaces</code>, <code>/deviceprofiles</code>, <code>/presentation</code>, <code>/presentation/deviceconfig</code></td></tr>
+      <tr><td>Integrations</td><td class="wrap"><code>/schema/apps</code>, <code>/drivers</code>, <code>/distchannels</code>, <code>/hubdevices/{hubId}</code>, <code>/virtualdevices</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>9.8 Authentication and authorization</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Mechanism</th><th>Used by</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Personal access token</td><td>Developers, CLI</td><td>From <code>account.smartthings.com/tokens</code>. Tokens created after 30 Dec 2024 expire in 24 hours.</td></tr>
+      <tr><td>OAuth 2.0 authorization code</td><td>API Access Apps</td><td><code>/v1/oauth/authorize</code> → <code>/v1/oauth/token</code> (Basic client credentials). Access token 24 h; refresh token 30 days and single-use (rotates on every refresh).</td></tr>
+      <tr><td>Scopes</td><td>All API clients</td><td class="wrap"><code>{r|w|x}:{resource}:{filter}</code>, e.g. <code>r:devices:*</code>, <code>x:devices:*</code> (execute commands), <code>w:locations:*</code>, <code>r:rules:*</code>, <code>r:security:locations:*:armstate</code>, <code>sse</code></td></tr>
+      <tr><td>Webhook signatures</td><td>SmartThings → your webhook</td><td>HTTP Signatures over <code>(request-target) digest date</code>, RSA-SHA256; public key fetched from <code>key.smartthings.com{keyId}</code>, cached under 24 h.</td></tr>
+      <tr><td>Short-lived event token</td><td>SmartApp EVENT lifecycle</td><td>About 5 minutes, disposable.</td></tr>
+      <tr><td>Reciprocal tokens</td><td>Schema partners</td><td>SmartThings holds the partner's OAuth token; the partner obtains a SmartThings token through <code>grantCallbackAccess</code> to call back.</td></tr>
+      <tr><td>Device tokens</td><td>STDK devices</td><td>ED25519-signed JWT or CWT as the MQTT password; X.509 for certified L3 devices.</td></tr>
+      <tr><td>OCF cloud tokens</td><td>OCF devices</td><td>One-time <code>at</code> from the Mediator, then access and refresh tokens from sign-up.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>9.9 Limits and guardrails</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Resource</th><th>Limit</th></tr></thead>
+    <tbody>
+      <tr><td>Device status, commands, created events</td><td>12 requests per minute per device each; 10 commands and 50 events per request</td></tr>
+      <tr><td>Execution lifecycles</td><td>20 per minute per installed app</td></tr>
+      <tr><td>Locations</td><td>100 reads per minute; 20 updates per hour; 10 locations per user</td></tr>
+      <tr><td>Rooms</td><td>50 requests per hour</td></tr>
+      <tr><td>Subscriptions</td><td>40 per installed app; 40 creates per 15 minutes</td></tr>
+      <tr><td>Schedules</td><td>6 per installed app</td></tr>
+      <tr><td>Rules</td><td>100 per user; 50 per installed app</td></tr>
+      <tr><td>Device profiles</td><td>100 per user</td></tr>
+      <tr><td>Components and capabilities</td><td>10 components per device; 20 capabilities per component</td></tr>
+      <tr><td>Event size</td><td>10 KiB</td></tr>
+      <tr><td>Errors</td><td>429 for rate limits, 422 for guardrails; headers <code>X-RateLimit-Limit</code>, <code>-Remaining</code>, <code>-Reset</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">Two documentation pages disagree on some limits and on whether the reset header is in seconds or milliseconds. Test against the live API before depending on an exact number. <span class="ev d">Documented</span></p>
+</section>
+
+<!-- 10 -->
+<section id="infra">
+  <h2><span class="n">10</span>Infrastructure and stack</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Layer</th><th>What is known</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Languages</td><td>Java, Kotlin, Groovy (legacy), Scala (Typelevel, Akka HTTP), Go (Cassandra and AWS libraries), Rust (rules engine, hub), Lua (Edge drivers), C (device SDK), JavaScript and TypeScript (SDKs)</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>JVM frameworks</td><td>Grails (original monolith), Ratpack and Dropwizard (many open-source modules), Spring Boot and WebFlux, Micronaut (chosen for new services around 2019), Project Reactor</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>Data stores</td><td>Cassandra (identity, event data, distributed state; LWT-based locks; time-window compaction), DynamoDB (device state, device↔location mapping, locks), Aurora MySQL with Liquibase, Redis and Memcached / ElastiCache</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>Messaging</td><td>Kafka (reactive consumers, per-key ordering), Kinesis, SQS, SNS, EventBridge; RabbitMQ historically; MQTT at the device edge; Protocol Buffers internally</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>Compute</td><td>AWS EC2 fleets managed with Ansible alongside EKS; Lambda; container images in ECR; Netflix-style cluster naming (frigga-go)</td><td><span class="ev r">Reported</span></td></tr>
+      <tr><td>Regions</td><td>us-east-1 and us-east-2 (North America shards), eu-west-1, ap-northeast-2 (Seoul); regional Schema hosts c2c-us, c2c-eu, c2c-ap</td><td><span class="ev r">Reported</span></td></tr>
+      <tr><td>Delivery</td><td>Terraform with Atlantis, AWS CDK, Spinnaker managed delivery, canary rollouts, CircleCI for open-source repos, GitOps</td><td><span class="ev r">Reported</span></td></tr>
+      <tr><td>Observability</td><td>Datadog (metrics, in-process Cassandra reporter), Sumo Logic (logs), Zipkin and Brave (tracing, spans shipped through SQS), OpenTelemetry, Prometheus and Grafana</td><td><span class="ev d">Documented</span> <span class="ev r">Reported</span></td></tr>
+      <tr><td>Resilience</td><td>resilience4j circuit breakers, retries and bulkheads; LaunchDarkly feature flags; zero-downtime data-centre and database migrations; on-call rotations; moving execution to the hub</td><td><span class="ev r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p>Community incident threads tie SmartThings disruptions to AWS us-east-1 outages in June 2023 and October 2025, which suggests us-east-1 is a significant failure domain for North America. No official SmartThings postmortem has been published. <span class="ev r">Reported</span> <span class="ev i">Inferred</span></p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="glossary">
+  <h2><span class="n">11</span>Glossary</h2>
+  <div class="tbl glossary"><table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>ACE / ACL2</td><td>Access Control Entry and the OCF resource (<code>/oic/sec/acl2</code>) that holds them: who (subject) may do what (CRUDN bitmask) on which resources.</td></tr>
+      <tr><td>AMS</td><td>Access Management Service: the OCF role that writes ACLs to a device.</td></tr>
+      <tr><td>anchor</td><td>The <code>ocf://&lt;di&gt;</code> URI in a link that names which device a resource belongs to.</td></tr>
+      <tr><td>API Access App</td><td>The 2026 name for SmartApp-style integrations: webhook, Lambda or API-only apps that use the REST API with OAuth.</td></tr>
+      <tr><td>at / apn / cis / sid</td><td>CoAPCloudConf properties: access token, auth provider name, cloud URL, cloud UUID.</td></tr>
+      <tr><td>Capability</td><td>A versioned schema of attributes (state) and commands (actions), e.g. <code>switch</code>. The unit of interoperability in SmartThings.</td></tr>
+      <tr><td>Capability presentation</td><td>How the app draws a capability on the dashboard, detail view and automation editor.</td></tr>
+      <tr><td>CBOR</td><td>Concise Binary Object Representation, the binary JSON-like encoding OCF uses (Content-Format 10000).</td></tr>
+      <tr><td>Channel</td><td>A distribution channel for Edge drivers; hubs enrol in channels to install drivers from them.</td></tr>
+      <tr><td>CMS</td><td>Credential Management Service: the OCF role that writes credentials and certificates.</td></tr>
+      <tr><td>CoAP</td><td>Constrained Application Protocol (RFC 7252): REST over UDP for small devices; RFC 8323 runs it over TCP and TLS.</td></tr>
+      <tr><td>CODA</td><td>Components &amp; Device Actions, a SmartThings team that owns core device and location services.</td></tr>
+      <tr><td>Component</td><td>A functional part of a device (<code>main</code>, <code>outlet1</code>…); holds capabilities.</td></tr>
+      <tr><td>CRUDN</td><td>Create, Retrieve, Update, Delete, Notify: OCF's operations, mapped onto CoAP methods.</td></tr>
+      <tr><td>Device Core</td><td>The SmartThings team and services owning the device registry, last known state and device events.</td></tr>
+      <tr><td>Device profile</td><td>Defines a device's components, capabilities, categories and metadata.</td></tr>
+      <tr><td>di / piid / pi</td><td>OCF device ID, permanent immutable device ID, platform ID.</td></tr>
+      <tr><td>DOC</td><td>Device Onboarding Connection: the DTLS session used during ownership transfer.</td></tr>
+      <tr><td>DOTS</td><td>Device Ownership Transfer Service: the OCF role that takes ownership of a new device.</td></tr>
+      <tr><td>doxm / pstat</td><td>OCF security resources for ownership (<code>/oic/sec/doxm</code>) and provisioning state (<code>/oic/sec/pstat</code>).</td></tr>
+      <tr><td>Drone</td><td>The hub-side host of the Hive rules engine, in hub firmware.</td></tr>
+      <tr><td>DTH</td><td>Device Type Handler: the legacy Groovy device code that ran in a cloud sandbox until 2022.</td></tr>
+      <tr><td>DTLS</td><td>TLS for UDP; secures local CoAP.</td></tr>
+      <tr><td>Edge driver</td><td>A Lua package that runs on the hub and translates a protocol (Zigbee, Z-Wave, Matter, LAN) into capabilities.</td></tr>
+      <tr><td>ED25519</td><td>The signature algorithm STDK devices use for their identity key.</td></tr>
+      <tr><td>Fingerprint</td><td>Rules in <code>fingerprints.yaml</code> that match a joining device to a driver and profile.</td></tr>
+      <tr><td>Great Gate</td><td>SmartThings' MQTT gateway for direct-connected devices.</td></tr>
+      <tr><td>Hive</td><td>SmartThings' rule-evaluation library in Rust, shared by cloud and hub.</td></tr>
+      <tr><td>HubCore</td><td>The hub's core runtime (Rust and C).</td></tr>
+      <tr><td>icv / dmv</td><td>OCF spec version and data-model versions reported in <code>/oic/d</code>.</td></tr>
+      <tr><td>Installed app</td><td>An instance of an app in a location, with its own configuration, tokens, subscriptions and schedules.</td></tr>
+      <tr><td>Interface (oic.if.*)</td><td>An OCF view of a resource that defines allowed operations and representation: baseline, ll, b, r, rw, a, s, create.</td></tr>
+      <tr><td>Introspection</td><td>An OCF resource pointing to a CBOR OpenAPI file that describes everything the device implements.</td></tr>
+      <tr><td>Just Works</td><td>OCF ownership transfer with anonymous key exchange; no user secret.</td></tr>
+      <tr><td>Location</td><td>A home or site: the top-level container for hubs, devices, rooms, modes and automations.</td></tr>
+      <tr><td>Mediator</td><td>In OCF cloud provisioning, the app that authorises the device and writes the cloud address to it.</td></tr>
+      <tr><td>mnmn / vid</td><td>Manufacturer name and vendor ID. In SmartThings the pair identifies a device presentation.</td></tr>
+      <tr><td>mnId / setupId</td><td>STDK onboarding identifiers: 4-character manufacturer ID and 3-digit setup ID, carried in the QR code and BLE advertisement.</td></tr>
+      <tr><td>Mode</td><td>A location state such as Home, Away or Night.</td></tr>
+      <tr><td>OBT</td><td>Onboarding Tool: combines DOTS, AMS and CMS.</td></tr>
+      <tr><td>Observe</td><td>CoAP extension (RFC 7641) for subscribing to a resource's changes; OCF's NOTIFY.</td></tr>
+      <tr><td>OCF</td><td>Open Connectivity Foundation and its IoT framework standard (ISO/IEC 30118).</td></tr>
+      <tr><td>OTM / oxmsel</td><td>Ownership Transfer Method and the property that selects it: 0 Just Works, 1 Random PIN, 2 manufacturer certificate.</td></tr>
+      <tr><td>PAT</td><td>Personal access token for the SmartThings API.</td></tr>
+      <tr><td>Presentation</td><td>Device-level UI definition generated from a device configuration; identified by <code>vid</code> + <code>mnmn</code>.</td></tr>
+      <tr><td>RD</td><td>Resource Directory (<code>/oic/rd</code>): the cloud's registry of published device resources.</td></tr>
+      <tr><td>RESET / RFOTM / RFPRO / RFNOP / SRESET</td><td>OCF device security states: factory, ready for ownership transfer, ready for provisioning, normal operation, soft reset.</td></tr>
+      <tr><td>Rule</td><td>An automation created through the Rules API; runs on the hub when every participant is local.</td></tr>
+      <tr><td>Routine</td><td>The app's name for automations: automatic routines are rules, manual routines are scenes.</td></tr>
+      <tr><td>Scene</td><td>A set of device commands with no trigger, executed on demand.</td></tr>
+      <tr><td>Schema (ST Schema)</td><td>The JSON protocol for cloud-to-cloud integrations: discovery, state refresh, command, callbacks.</td></tr>
+      <tr><td>Shard</td><td>A regional slice of the classic platform (e.g. NA04 in us-east-2); still visible in hostnames.</td></tr>
+      <tr><td>SmartApp</td><td>Legacy name for apps that subscribe to events and control devices; see API Access App.</td></tr>
+      <tr><td>SSE</td><td>Server-Sent Events: a streaming alternative to webhooks for receiving events.</td></tr>
+      <tr><td>STDK</td><td>SmartThings Device SDK in C for direct-connected Wi-Fi devices.</td></tr>
+      <tr><td>STHM</td><td>SmartThings Home Monitor, the built-in security service.</td></tr>
+      <tr><td>SVR</td><td>Secure Virtual Resource: OCF security state exposed as resources under <code>/oic/sec/</code>.</td></tr>
+      <tr><td>Swarm</td><td>The cloud host of the Hive rules engine.</td></tr>
+      <tr><td>Thread Border Router</td><td>Routes between a Thread mesh and IP networks; built into recent hubs, the Station, TVs and fridges.</td></tr>
+      <tr><td>VOD</td><td>Virtual OCF Device: a non-OCF device exposed through an OCF bridge.</td></tr>
+      <tr><td>WWST</td><td>Works with SmartThings: the certification program.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 12 -->
+<section id="gaps">
+  <h2><span class="n">12</span>Gaps and sources</h2>
+  <h3>Not publicly documented</h3>
+  <div class="prose">
+    <ul>
+      <li>Internal names and boundaries of individual services beyond Hive, Swarm, Drone, HubCore, Great Gate and Device Identity.</li>
+      <li>The hub-to-cloud wire protocol and the design of the connection tier.</li>
+      <li>The design of SmartThings' OCF cloud gateway, and how OCF resources map to capabilities internally.</li>
+      <li>How the Samsung Connect, ARTIK and SmartThings backends were merged in 2017–2018.</li>
+      <li>The push and notification service, the history store and the scheduler.</li>
+      <li>Kafka topology (self-managed or MSK), Cassandra cluster sizes, cell or shard design after 2018, availability targets.</li>
+      <li>Any official AWS region list, architecture case study or incident postmortem.</li>
+    </ul>
+    <p>If you work on the platform, these are the places to annotate this guide with internal knowledge, keeping internal details out of anything you share outside Samsung.</p>
+  </div>
+  <div class="sources">
+    <h3>Sources</h3>
+    <ol>
+      <li><a href="https://openconnectivity.org/specs/OCF_Core_Specification.pdf">OCF Core Specification 2.2.8</a></li>
+      <li><a href="https://openconnectivity.org/specs/OCF_Security_Specification.pdf">OCF Security Specification 2.2.8</a></li>
+      <li><a href="https://openconnectivity.org/specs/OCF_Device_To_Cloud_Services_Specification.pdf">OCF Device to Cloud Services Specification</a></li>
+      <li><a href="https://openconnectivity.org/specs/OCF_Cloud_Security_Specification.pdf">OCF Cloud Security Specification</a></li>
+      <li><a href="https://openconnectivity.org/specs/OCF_Bridging_Specification.pdf">OCF Bridging Specification</a></li>
+      <li><a href="https://openconnectivity.org/specs/OCF_Device_Specification.pdf">OCF Device Specification</a></li>
+      <li><a href="https://openconnectivity.org/specs/OCF_Resource_Type_Specification.pdf">OCF Resource Type Specification</a></li>
+      <li><a href="https://openconnectivity.org/specs/OCF_Wi-Fi_Easy_Setup_Specification.pdf">OCF Wi-Fi Easy Setup Specification</a></li>
+      <li><a href="https://github.com/iotivity/iotivity-lite">IoTivity-Lite source</a></li>
+      <li><a href="https://github.com/plgd-dev/hub">plgd hub source</a> and <a href="https://docs.plgd.dev/docs/architecture/component-overview/">component overview</a></li>
+      <li><a href="https://openconnectivity.org/?p=13392">OCF–Matter bridge announcement (2024)</a></li>
+      <li><a href="https://developer.smartthings.com/docs/getting-started/architecture-of-smartthings">Architecture of SmartThings</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/device-basics">Device basics</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/device-profiles">Device profiles</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/capabilities/">Capabilities</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/configurations-and-presentations/device-presentations">Device presentations</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/health">Device health</a></li>
+      <li><a href="https://developer.smartthings.com/docs/getting-started/rate-limits">Rate limits and guardrails</a></li>
+      <li><a href="https://developer.smartthings.com/docs/service-integrations/oauth">OAuth</a> and <a href="https://developer.smartthings.com/docs/service-integrations/token-management">token management</a></li>
+      <li><a href="https://developer.smartthings.com/docs/service-integrations/webhook-events">Webhook events</a></li>
+      <li><a href="https://developer.smartthings.com/docs/service-integrations/subscribe-to-events">Subscriptions</a> and <a href="https://developer.smartthings.com/docs/service-integrations/sse-subscriptions">SSE</a></li>
+      <li><a href="https://developer.smartthings.com/docs/service-integrations/control-devices">Control devices</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/hub-connected/edge-architecture">Edge architecture</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/hub-connected/driver-components-and-structure">Driver components and structure</a></li>
+      <li><a href="https://developer.smartthings.com/docs/edge-device-drivers/driver.html">Edge driver reference</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/direct-connected/security-requirements">Direct-connected security requirements</a></li>
+      <li><a href="https://developer.smartthings.com/docs/devices/cloud-connected/interaction-types">Schema interaction types</a></li>
+      <li><a href="https://developer.smartthings.com/docs/automations/rules">Rules API</a></li>
+      <li><a href="https://developer.smartthings.com/docs/release-notes">Developer release notes</a></li>
+      <li><a href="https://github.com/SmartThingsCommunity/st-device-sdk-c">st-device-sdk-c</a> (cloud sequence, BLE onboarding, topic definitions)</li>
+      <li><a href="https://github.com/SmartThingsCommunity/SmartThingsEdgeDrivers">SmartThingsEdgeDrivers</a></li>
+      <li><a href="https://github.com/SmartThingsCommunity/smartthings-core-sdk">smartthings-core-sdk</a></li>
+      <li><a href="https://github.com/SmartThingsCommunity/smartapp-sdk-nodejs">smartapp-sdk-nodejs</a></li>
+      <li><a href="https://github.com/SmartThingsOSS">SmartThingsOSS open-source libraries</a></li>
+      <li><a href="https://developer.samsung.com/smartthings/blog/en-us/2021/10/21/accelerating-home-automation-at-smartthings-with-rule-engine">Accelerating home automation with Rule Engine</a></li>
+      <li><a href="https://developer.samsung.com/smartthings/blog/en/2021/09/15/why-we-chose-lua-for-smartthings-edge-drivers">Why we chose Lua for Edge drivers</a></li>
+      <li><a href="https://news.samsung.com/global/samsung-to-acquire-smartthings-leading-open-platform-for-the-internet-of-things">Samsung to acquire SmartThings (2014)</a></li>
+      <li><a href="https://news.samsung.com/global/samsungs-smartthings-cloud-bringing-the-iot-dream-to-life">SmartThings Cloud (2017)</a></li>
+      <li><a href="https://news.samsung.com/global/samsung-showcases-new-iot-services-for-smart-home-at-ifa-2017">Samsung OCF certification at IFA 2017</a></li>
+      <li><a href="https://blog.smartthings.com/smartthings-updates/samsung-smartthings-introduces-two-way-thread-network-unification/">Thread network unification (2025)</a></li>
+      <li><a href="https://community.smartthings.com/t/the-end-of-groovy-has-arrived/246280">The end of Groovy</a></li>
+      <li><a href="https://community.smartthings.com/t/updates-to-the-smartthings-platform/200513">Platform updates (2020)</a></li>
+      <li><a href="https://conferences.oreilly.com/software-architecture/sa-ca-2019/public/schedule/detail/74553">O'Reilly Software Architecture 2019 talk abstract</a></li>
+      <li><a href="https://planetcassandra.org/usecases/smartthings/263">Planet Cassandra: SmartThings</a></li>
+      <li><a href="https://www.meetup.com/twincities-apache-kafka/events/300621823/">Reactive Kafka ordering talk (2024)</a></li>
+      <li><a href="https://freehire.me/jobs/software-engineer-devices-smartthings-j7b2hr6a">Device Core job posting</a></li>
+      <li><a href="https://freehire.me/jobs/senior-software-engineer-apps-behaviors-smartthings-c5ey5wsk">Apps &amp; Behaviors job posting</a></li>
+      <li><a href="https://www.sammobile.com/news/smartthings-now-boasts-430-million-users-across-the-globe/">SmartThings 430M users</a></li>
+      <li><a href="https://pypi.org/project/smartthings-local/0.1.15/">smartthings-local (appliance protocol reverse engineering)</a></li>
+    </ol>
+  </div>
+  <footer>Compiled from public sources on 30 October 2026. Specifications and APIs change; check the linked source before relying on a specific value.</footer>
+</section>
+</main>
+</div>

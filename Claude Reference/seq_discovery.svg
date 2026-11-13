@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="399" viewBox="0 0 1000 399" role="img" aria-label="OCF discovery sequence over IPv6 multicast." xmlns="http://www.w3.org/2000/svg"><style>
+text{fill:#16202a;font-family:'Source Sans 3','Segoe UI',system-ui,sans-serif}
+.zone{fill:#edf0f9}.zone.b{fill:#e8f3f1}.zone.c{fill:#efeef8}.zone.d{fill:#f4f1e8}
+.zl{fill:#5b6a79;font-size:11px;font-weight:600;letter-spacing:.1em}
+.box{fill:#ffffff;stroke:#3a4856;stroke-width:1.2}
+.box.r{stroke-dasharray:7 4}.box.i{stroke:#9c5600;stroke-dasharray:2 3;stroke-width:1.5}
+.box.hl{stroke:#3843c4;stroke-width:2.2}.box.chip{fill:#e6e8fa;stroke:none}
+.box.inner{fill:#eceff4;stroke:#b4bfcb;stroke-width:1}
+.t{font-size:13px;font-weight:700}.s{fill:#5b6a79;font-size:11px}
+.chipt{fill:#3843c4;font-size:11.5px;font-weight:600}
+.edge{stroke:#3a4856;stroke-width:1.3;fill:none}
+.edge.resp{stroke:#5b6a79;stroke-dasharray:5 4}.edge.soft{stroke:#5b6a79;stroke-dasharray:3 3}
+.ah{fill:#3a4856}.ahm{fill:#5b6a79}
+.el{fill:#5b6a79;font-size:11px;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+.ml{font-size:12px;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+.num{fill:#3843c4;font-weight:700}
+.life{stroke:#b4bfcb;stroke-dasharray:3 4;stroke-width:1}
+.phase{fill:#eceefb}.pl{fill:#3843c4;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.notebox{fill:#faf3e4;stroke:none}.notet{font-size:11.5px;font-style:italic;fill:#3a4856}
+.lg{fill:none;stroke:#3a4856;stroke-width:1.2}.lg.r{stroke-dasharray:7 4}
+.lg.i{stroke:#9c5600;stroke-dasharray:2 3;stroke-width:1.5}
+</style><rect width="1000" height="399" fill="#ffffff"/><defs><marker id="ah-sq1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahm-sq1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahm"/></marker></defs><line class="life" x1="176.0" y1="58" x2="176.0" y2="393"/><line class="life" x1="500.0" y1="58" x2="500.0" y2="393"/><line class="life" x1="824.0" y1="58" x2="824.0" y2="393"/><rect class="box" x="81.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="176.0" y="29" text-anchor="middle">Client</text><text class="s" x="176.0" y="45" text-anchor="middle">phone app or OBT</text><rect class="box" x="405.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="500.0" y="29" text-anchor="middle">Multicast group</text><text class="s" x="500.0" y="45" text-anchor="middle">ff02::158 · UDP 5683</text><rect class="box" x="729.0" y="8" width="190.0" height="50" rx="6"/><text class="t" x="824.0" y="29" text-anchor="middle">OCF device</text><text class="s" x="824.0" y="45" text-anchor="middle">server</text><text class="ml" x="338.0" y="84" text-anchor="middle"><tspan class="num">1</tspan>  GET /oic/res?rt=oic.r.switch.binary (NON,</text><text class="ml" x="338.0" y="98" text-anchor="middle">multicast)</text><path class="edge" d="M176.0,107 H498.0" marker-end="url(#ah-sq1)"/><text class="ml" x="662.0" y="133" text-anchor="middle"><tspan class="num">2</tspan>  delivered to every OCF node</text><path class="edge" d="M500.0,142 H822.0" marker-end="url(#ah-sq1)"/><rect class="notebox" x="675.0" y="168" width="298.1" height="40" rx="4"/><text class="notet" x="824.0" y="185" text-anchor="middle">Devices that do not match the query stay</text><text class="notet" x="824.0" y="200" text-anchor="middle">silent</text><text class="ml" x="500.0" y="220" text-anchor="middle"><tspan class="num">3</tspan>  2.05 Content: links[] with anchor, href, rt, if, p.bm, eps</text><path class="edge resp" d="M824.0,229 H178.0" marker-end="url(#ahm-sq1)"/><text class="ml" x="500.0" y="255" text-anchor="middle"><tspan class="num">4</tspan>  GET /oic/d and /oic/p (unicast, coaps once credentials exist)</text><path class="edge" d="M176.0,264 H822.0" marker-end="url(#ah-sq1)"/><text class="ml" x="500.0" y="290" text-anchor="middle"><tspan class="num">5</tspan>  n, di, icv, dmv · mnmn, mnmo, mnfv, vid</text><path class="edge resp" d="M824.0,299 H178.0" marker-end="url(#ahm-sq1)"/><text class="ml" x="500.0" y="325" text-anchor="middle"><tspan class="num">6</tspan>  GET introspection URL</text><path class="edge" d="M176.0,334 H822.0" marker-end="url(#ah-sq1)"/><text class="ml" x="500.0" y="360" text-anchor="middle"><tspan class="num">7</tspan>  CBOR OpenAPI 2.0 description of every resource</text><path class="edge resp" d="M824.0,369 H178.0" marker-end="url(#ahm-sq1)"/></svg>
