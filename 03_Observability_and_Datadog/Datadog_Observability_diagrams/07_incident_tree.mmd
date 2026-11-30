@@ -1,0 +1,19 @@
+flowchart TD
+  S["Symptom: app unresponsive<br/>or SLO burn-rate page"] --> Q1{"Vert.x active TCP<br/>connections spiking?"}
+  Q1 -->|yes| Q2{"Kafka consumer<br/>lag rising?"}
+  Q1 -->|no| Q4{"WebFlux push errors<br/>or session drops?"}
+  Q2 -->|yes| C1["Consumers or DynamoDB slow<br/>check batch wait, throttles, DLQ"]
+  Q2 -->|no, flat| Q3{"Redis p99<br/>high?"}
+  Q3 -->|yes, 2 s| C2["Redis connection-pool exhaustion<br/>the incident from my project"]
+  Q3 -->|no| C3["Gateway itself<br/>GC, blocked event loop,<br/>TLS handshake storm, LB health"]
+  Q4 -->|yes| C4["Push tier<br/>Pub/Sub shard, slow clients"]
+  Q4 -->|no| C5["Client or network side<br/>check RUM and Synthetics"]
+  class S bad
+  class C2 extra
+  class C1,C3,C4,C5 ok
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e

@@ -1,0 +1,12 @@
+flowchart LR
+  A["1 Clarify<br/>scope, since when,<br/>what changed"]:::step --> B["2 Contain<br/>reversible action:<br/>rollback, flag, shed load"]:::story
+  B --> C["3 Diagnose<br/>golden signals:<br/>Kafka lag, Redis p99,<br/>TCP connections"]:::sys
+  C --> E["4 Fix<br/>root cause"]:::data
+  E --> F["5 Prevent<br/>alert, test,<br/>design change"]:::ops
+  F --> G["6 Communicate<br/>status updates,<br/>postmortem"]:::step
+
+classDef story fill:#fff3bf,stroke:#f08c00,color:#000,stroke-width:2px
+classDef sys fill:#e7f5ff,stroke:#1971c2,color:#000
+classDef data fill:#ebfbee,stroke:#2f9e44,color:#000
+classDef ops fill:#f3f0ff,stroke:#6741d9,color:#000
+classDef step fill:#fff,stroke:#495057,color:#000

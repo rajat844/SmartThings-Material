@@ -1,0 +1,38 @@
+mindmap
+  root((Datadog for SmartThings))
+    Why
+      One trace_id across metrics, traces, logs, DB
+      Already the company metrics platform
+      No telemetry databases to run
+      MTTR down 35 percent
+    Collect
+      Agent DaemonSet on every node
+      Cluster Agent
+      dd-java-agent in every JVM
+      DogStatsD custom metrics
+      AWS Metric Streams
+      OTel bridge for old Zipkin spans
+    Signals
+      Metrics, 15 months
+      Traces - APM
+      Logs plus S3 archive
+      DBM on Aurora
+      Data Streams for Kafka
+      Network monitoring
+      Synthetics and RUM
+    Latency
+      SLI is t5 minus t0
+      p95 under 150 ms
+      Per-hop budget
+      Burn-rate alerts
+      Canary gate v3 vs v6
+    Act
+      Dashboard - 3 golden signals
+      Monitors and composites
+      PagerDuty and Slack
+      Terraform as code
+    Guardrails
+      No device_uuid metric tag
+      Sampling and retention filters
+      Log exclusion filters
+      Usage budgets per team

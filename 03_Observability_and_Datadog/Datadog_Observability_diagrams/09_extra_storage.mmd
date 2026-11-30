@@ -1,0 +1,27 @@
+flowchart TB
+  DDS[["Datadog SaaS stores all telemetry<br/>no TSDB, log or trace database for us to run"]]
+  subgraph NEW["NEW in our AWS account"]
+    S3A[("S3 log archive<br/>lifecycle to Glacier")]
+    S3F[("S3 bucket for<br/>Firehose failed deliveries")]
+    IAM["IAM role for the<br/>Datadog AWS integration"]
+    SEC["Datadog API key<br/>in Secrets Manager"]
+  end
+  subgraph CHG["CHANGES to existing stores"]
+    AU[("Aurora MySQL")] --- AU1["performance_schema ON - needs reboot<br/>datadog user + schema + explain procedure"]
+    RD[("Redis 6")] --- RD1["ACL user datadog: INFO, SLOWLOG, LATENCY<br/>slowlog + latency-monitor-threshold"]
+    KF[("Kafka")] --- KF1["JMX on brokers, read-only principal<br/>+ disk for trace headers, 300-400 B/msg"]
+    CA[("Cassandra")] --- CA1["JMX access<br/>driver metrics on"]
+    DY[("DynamoDB")] --- DY1["nothing in the table<br/>CloudWatch metrics only"]
+  end
+  NEW --> DDS
+  CHG --> DDS
+  class DDS dd
+  class S3A,S3F,IAM,SEC extra
+  class AU,RD,KF,CA,DY sys
+  class AU1,RD1,KF1,CA1,DY1 extra
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e

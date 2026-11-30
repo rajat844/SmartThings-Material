@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph SYM["SYMPTOMS - page"]
+    SLO["SLO burn rate<br/>e2e p95 150 ms"]
+    CMP["Composite: conns spike<br/>AND Redis p99 high AND lag flat"]
+    SYN["Synthetics failing<br/>in a region"]
+  end
+  subgraph CAU["CAUSES - warn"]
+    R["Redis p99"]
+    K["Kafka lag"]
+    G["GC / event loop"]
+    DBX["DynamoDB throttles"]
+  end
+  TF["Terraform repo<br/>monitors as code"] -.->|defines| SYM & CAU
+  SYM -->|"P1, routed by team tag"| PD["PagerDuty on-call"]
+  CAU -->|"P2 / P3"| SL["Slack #alerts-team"]
+  PD --> RB["Runbook + dashboard link"]
+  PD --> INC["Datadog Incident<br/>postmortem, Jira follow-ups"]
+  class SLO,CMP,SYN bad
+  class R,K,G,DBX,PD,SL,RB,INC dd
+  class TF sys
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e

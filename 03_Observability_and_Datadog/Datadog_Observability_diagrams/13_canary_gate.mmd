@@ -1,0 +1,18 @@
+flowchart LR
+  A["Dual-write v3 + v6<br/>48 h rollback window"] --> B["10 percent traffic on v6"]
+  B --> G1{"Datadog gate<br/>v6 p95 and errors at or below v3?<br/>parity checksums OK?"}
+  G1 -->|yes| C["25 percent"] --> G2{"same gate"}
+  G2 -->|yes| D["50 percent"] --> G3{"same gate"}
+  G3 -->|yes| E["then 100 percent<br/>retire v3"]
+  G1 -->|no| RB["Flip LaunchDarkly flag<br/>back to v3"]
+  G2 -->|no| RB
+  G3 -->|no| RB
+  class A,B,C,D,E ok
+  class G1,G2,G3 dd
+  class RB bad
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e

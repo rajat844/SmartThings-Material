@@ -1,0 +1,27 @@
+flowchart LR
+  DEV["<b>OCF device</b><br/><span style='color:#c92a2a'>S13 one batched /oic/rd</span>"]:::sys
+  NLB["<b>Cloud LB - OCF L4 NLB<br/>E0 - E2</b><br/><span style='color:#c92a2a'>S7 5,000 re-hash on pod crash</span>"]:::sys
+  GW["<b>OCF cloud gateway - Vert.x<br/>E3 - E5</b><br/><span style='color:#c92a2a'>S5 GC fix +25%<br/>S7 sliding window + L1 blocklist<br/>S10 socket.pause backpressure<br/>S4 pool exhaustion</span>"]:::sys
+  KF["<b>Kafka + DLQ<br/>E4 - E6</b><br/><span style='color:#c92a2a'>S8 poison pill to DLQ</span>"]:::sys
+  CON["<b>Kafka consumer<br/>E6 - E8</b><br/><span style='color:#c92a2a'>S6 micro-batching,<br/>DB write before PUBLISH</span>"]:::sys
+  DB[("<b>DynamoDB / Cassandra / Aurora<br/>E7</b><br/><span style='color:#c92a2a'>S12 deletion saga</span>")]:::data
+  RD[("<b>Redis<br/>registry, limiter, idempotency, Pub/Sub</b><br/><span style='color:#c92a2a'>S1 v3 to v6 migration<br/>S2 race caught<br/>S9 ACL + TLS</span>")]:::data
+  WF["<b>WebSocket gateway - WebFlux<br/>E9 - E10, W5</b><br/><span style='color:#c92a2a'>S6 sharded Pub/Sub<br/>S11 re-GET on reconnect</span>"]:::sys
+  APP["<b>SmartThings app</b><br/><span style='color:#c92a2a'>S6 p95 350 to under 150 ms</span>"]:::sys
+  API["<b>API edge LB + NGINX<br/>C1 - C2</b><br/><span style='color:#c92a2a'></span>"]:::sys
+  RT["<b>Cloud Router<br/>C3 - C4</b><br/><span style='color:#c92a2a'>S11 UNAVAILABLE self-heal<br/>S1 RESP3 2 ms to 0.1 ms</span>"]:::sys
+  DD["<b>Datadog + Zipkin</b><br/><span style='color:#c92a2a'>S3 MTTR -35%<br/>S4 diagnosis</span>"]:::ops
+  DEV -->|E1| NLB -->|E2| GW -->|E4| KF -->|E6| CON -->|E7| DB
+  CON -->|E8 PUBLISH| RD -->|E9| WF -->|E10| APP
+  GW <-->|E3| RD
+  APP -->|C1| API -->|C2| RT -->|C3 HGET| RD
+  RT -->|C4 gRPC| GW
+  GW -.-> DD
+  RD -.-> DD
+  KF -.-> DD
+
+classDef story fill:#fff3bf,stroke:#f08c00,color:#000,stroke-width:2px
+classDef sys fill:#e7f5ff,stroke:#1971c2,color:#000
+classDef data fill:#ebfbee,stroke:#2f9e44,color:#000
+classDef ops fill:#f3f0ff,stroke:#6741d9,color:#000
+classDef step fill:#fff,stroke:#495057,color:#000

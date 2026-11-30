@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  participant D as Device
+  participant G as OCF gateway
+  participant K as Kafka
+  participant C as Consumer
+  participant DB as DynamoDB
+  participant R as Redis Pub/Sub
+  participant W as WebFlux
+  participant A as App
+  participant DD as Datadog
+  D->>G: CoAP event over TLS
+  Note over G: T0 - start span, stamp t0
+  G->>K: produce with headers traceparent, x-datadog, t0
+  K-->>G: ack = T1, about 20 ms after T0
+  K->>C: poll = T2, extract trace context, about 15 ms queue
+  C->>DB: BatchWriteItem
+  DB-->>C: OK = T3, about 50 ms incl. batch wait
+  C->>R: PUBLISH user_events shard = T4, about 5 ms
+  R->>W: message
+  W->>A: WebSocket frame = T5, about 10 ms
+  Note over W: end span, emit e2e = t5 - t0
+  G--)DD: spans + metrics via node Agent
+  C--)DD: spans
+  W--)DD: spans + e2e distribution metric

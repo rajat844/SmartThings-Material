@@ -1,0 +1,21 @@
+flowchart LR
+  T["Spans"] --> TI["APM ingestion<br/>head sampling at gateway"]
+  TI --> TM[("Trace metrics<br/>from all traffic, 15 months")]
+  TI --> RF{"Retention filters"}
+  RF -->|"errors, slower than 150 ms, small baseline"| IS[("Indexed spans<br/>15 days")]
+  M["Metrics"] --> MS[("Metrics store<br/>15 months, distributions")]
+  L["Logs"] --> LP["Log pipelines<br/>parse, remap, scrub PII"]
+  LP --> LM[("Metrics from logs<br/>15 months")]
+  LP --> EX{"Exclusion filters"}
+  EX -->|"WARN and above, sampled INFO"| IDX[("Log indexes<br/>for example 15 days")]
+  LP --> ARC[("S3 archive - EXTRA, ours<br/>all logs, 13+ months")]
+  ARC -.->|rehydrate on demand| IDX
+  class T,M,L sys
+  class TI,TM,RF,IS,MS,LP,LM,EX,IDX dd
+  class ARC extra
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e

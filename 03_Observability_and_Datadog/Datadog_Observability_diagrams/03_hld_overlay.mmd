@@ -1,0 +1,20 @@
+flowchart LR
+  CL["CLIENTS<br/>devices, hubs, app"] --> LBS["LOAD BALANCERS<br/>NLB + ALB"] --> GW["GATEWAYS<br/>OCF Vert.x, Great Gate MQTT,<br/>NGINX, WebFlux WebSocket"] --> CORE["CORE<br/>Cloud Router, Kafka,<br/>Spring Boot consumers"] --> DATA[("DATA<br/>Redis, DynamoDB,<br/>Cassandra, Aurora")]
+  CL -.->|"RUM - app only"| DDS
+  LBS -.->|"CloudWatch metrics,<br/>ALB access logs"| AWSI["AWS integration<br/>Metric Streams + Forwarder"]
+  GW -.->|"APM spans, DogStatsD,<br/>JSON logs"| AG["Datadog Agent<br/>DaemonSet, one per node"]
+  CORE -.->|"APM, Data Streams,<br/>Kafka JMX"| AG
+  DATA -.->|"redisdb, Cassandra JMX,<br/>Aurora DBM, Kafka lag"| CAG["Cluster Agent<br/>cluster checks"]
+  DATA -.->|"DynamoDB, ElastiCache,<br/>RDS CloudWatch"| AWSI
+  AG ==> DDS[["Datadog SaaS<br/>metrics, traces, logs, DBM,<br/>monitors, SLOs, dashboards"]]
+  CAG ==> DDS
+  AWSI ==> DDS
+  DDS ==>|alerts| ACT["PagerDuty, Slack,<br/>Incidents"]
+  class CL,LBS,GW,CORE,DATA sys
+  class AG,CAG,AWSI,DDS,ACT dd
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e

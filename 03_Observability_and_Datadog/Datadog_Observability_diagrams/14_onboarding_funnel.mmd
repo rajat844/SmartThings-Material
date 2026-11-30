@@ -1,0 +1,15 @@
+flowchart LR
+  A["1 TLS connect<br/>handshake failures by model"] --> B["2 Sign-up / sign-in<br/>CoAP oic/sec resources"] --> C["3 Registration"] --> D["4 Profile resolution"] --> E["5 First event / online"]
+  A & B & C & D & E -.-> M[("Funnel metric: count per stage<br/>tags: device_model, firmware, region")]
+  M --> SLO["SLOs<br/>success rate per model<br/>p95 time-to-online"]
+  M --> MON["Anomaly monitor<br/>new firmware failing more than fleet"]
+  X["device_uuid on spans + logs only<br/>support can trace one device"] -.-> E
+  class A,B,C,D,E sys
+  class M,SLO,MON dd
+  class X extra
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e

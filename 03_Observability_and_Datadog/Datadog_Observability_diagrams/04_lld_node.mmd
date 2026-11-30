@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph NODE["EKS worker node"]
+    subgraph P1["Pod: OCF gateway"]
+      V["Vert.x app<br/>manual CoAP spans"]
+      J1["dd-java-agent<br/>inside the JVM"]
+      MM["Micrometer<br/>DogStatsD registry"]
+    end
+    subgraph P2["Pod: Kafka consumer"]
+      S["Spring Boot app"]
+      J2["dd-java-agent<br/>auto spans: Kafka, AWS SDK, Lettuce"]
+    end
+    STD[("container stdout<br/>JSON logs with trace_id")]
+    subgraph AGP["Agent pod - DaemonSet"]
+      TA["trace-agent<br/>:8126 or UDS"]
+      DS["DogStatsD<br/>:8125 or UDS"]
+      LA["logs-agent<br/>tails pod logs"]
+      CK["checks<br/>JMX, nginx, kubelet"]
+      SP["system-probe eBPF<br/>network monitoring"]
+    end
+  end
+  CLA["Cluster Agent<br/>one per cluster"]
+  HPA["HPA"]
+  DD[["Datadog intake<br/>regional site"]]
+  J1 & J2 -->|spans| TA
+  MM -->|metrics| DS
+  V & S -->|stdout| STD --> LA
+  CLA -->|k8s tags + cluster checks| CK
+  TA & DS & LA & CK & SP ==>|HTTPS| DD
+  CLA ==> DD
+  HPA -.->|reads consumer lag| CLA
+  class V,S sys
+  class J1,J2,MM,TA,DS,LA,CK,SP,CLA,DD dd
+  class STD extra
+
+  classDef dd fill:#f3f0ff,stroke:#6741d9,stroke-width:2px,color:#1e1e1e
+  classDef sys fill:#ffffff,stroke:#495057,stroke-width:1.5px,color:#1e1e1e
+  classDef extra fill:#fff3bf,stroke:#e8a700,stroke-width:2px,color:#1e1e1e
+  classDef bad fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#1e1e1e
+  classDef ok fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1e1e1e
